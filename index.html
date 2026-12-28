@@ -1,0 +1,1393 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Overknit · A five-day planner</title>
+<style>:root{--ink:#10352e;--wine:#700c31;--cream:#fff2cf;--paper:#fff8e6;--pine:#063c36;--red:#c61834;--green:#006954;--yellow:#ffdc3d;--pink:#ffb5ce;--line:#c8be9f;--mono:'Cascadia Mono','Courier New',monospace;--display:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+body,h1,h2,h3,p{margin:0}body{font-family:Arial,Helvetica,sans-serif;background:var(--paper);color:var(--ink);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,select{cursor:pointer;color:inherit;font:inherit;line-height:1.2;background:none;border:0;border-radius:0;padding:0;touch-action:manipulation}
+button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #ec702d;outline-offset:3px}
+button:disabled,button:disabled:hover{opacity:.42;cursor:default}
+button:not(:disabled):active{transform:translateY(1px)}
+a{color:inherit;text-underline-offset:3px}
+[hidden]{display:none!important}
+.mono{font:700 12px/1.35 var(--mono);letter-spacing:.065em;text-transform:uppercase}
+.showroom{color:var(--cream);background:radial-gradient(ellipse at 29% 56%,#13685560,transparent 58%),linear-gradient(140deg,#07372f,#034338 42%,#01352f 97%);overflow:hidden;position:relative;isolation:isolate;border-bottom:7px solid #f5bc47}
+.showroom:after,.ticket:after,.ticket:before{content:'';position:absolute;bottom:0;left:0;right:0;height:7px;background:repeating-linear-gradient(45deg,#df1639,#df1639 6px,#fff0cf 6px,#fff0cf 13px)}
+.showroom:after{height:5px}
+.motes{position:absolute;inset:0;pointer-events:none;z-index:-1;opacity:.5;background-image:radial-gradient(circle at 50% 50%,#f9ffdc88 .9px,transparent 1.7px),radial-gradient(circle at 10% 47%,#ffe4a677 .8px,transparent 1.5px),radial-gradient(circle at 76% 10%,#f16a7b55 .9px,transparent 1.8px);background-size:133px 119px,89px 153px,193px 152px}
+header,#stage,.work{width:min(calc(100% - 88px),1300px);margin:auto}
+header,.brand,.tools,.receiptBottom,.stamp,.slotRow,.titleRow,.tabsRow,.job,.rowBtns,.filters,.choices,.actions,#downloads{display:flex;align-items:center}
+header,.receiptBottom,.stamp,.slotRow,.tabsRow,.titleRow,.job{justify-content:space-between}
+header{height:84px;border-bottom:1px solid #ffe3b73d}
+.brand{gap:9px}
+.wool{width:53px;color:var(--yellow);transform:rotate(-9deg)}
+.brand b{font:italic 700 41px/.95 var(--display);letter-spacing:-.064em}
+.brand span{margin-left:14px;padding-left:22px;border-left:1px solid #f8efc36b;color:#f5ecca;font-size:14px}
+.tools{gap:24px}
+.link{font-size:14px;font-weight:600;line-height:40px}
+.link:hover,.under:hover{text-decoration:underline;text-underline-offset:4px}
+.round{height:42px;width:42px;border:1px solid #ffebcf80;border-radius:50%;font:700 14px/1 var(--mono)}
+.round:hover{background:#ffffff18}
+#stage{display:grid;grid-template-columns:1.28fr 1fr;gap:clamp(16px,3vw,54px);align-items:center;min-height:min(774px,calc(100svh - 85px));padding:38px 12px 48px 0}
+.heroArt{text-align:center;align-self:center;min-width:0}
+.caption{position:relative;z-index:2}
+#origin{color:#f5e9ba;display:inline-flex;align-items:center;gap:8px;line-height:1.3}
+#origin:before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:#c9fc46;box-shadow:0 0 7px #c3ff8b38}
+h1{font:normal clamp(40px,4.55vw,66px)/1.07 var(--display);letter-spacing:-.055em;margin:8px auto 4px;text-wrap:balance}
+h1 em{color:var(--pink)}
+.knitWrap{position:relative;max-width:740px;margin:6px auto 0}
+#sweater{display:block;width:100%;height:auto;margin:auto;filter:drop-shadow(3px 11px 8px #0021295c);transition:transform .4s ease}
+.heroArt.tidy #sweater{transform:translateY(2.1%) scale(1.035)}
+.flake{position:absolute;left:8%;top:9%;width:5.5%;color:#fff3cbab;transform:rotate(-14deg)}
+.spark{display:block;position:absolute;background:var(--yellow);aspect-ratio:1/1;width:3.7%;clip-path:polygon(50% 0,58% 39%,100% 50%,58% 58%,50% 100%,41% 58%,0 50%,41% 40%);transform:rotate(11deg)}
+.s1{right:12%;top:6%}.s2{left:2%;top:42%;width:2.8%;background:var(--pink)}.s3{right:4%;bottom:23%;background:#ffbbd4}.s4{bottom:9%;left:44%;width:1.6%;background:#fffeda}.s5{top:26%;right:3.6%;width:1.8%;background:#d7ffec}
+.switch{display:inline-flex;background:#002a25;border:1px solid #feefc966;gap:4px;border-radius:32px;padding:4px;position:relative;z-index:2;margin-top:1px}
+.switch button{font-weight:bold;font-size:14px;min-height:37px;min-width:108px;padding:8px 18px;border-radius:24px}
+.switch button[aria-pressed=true]{background:var(--cream);color:#063c36}
+.switch button[aria-pressed=false]:hover{background:#ffffff18}
+.counter{padding:10px 0 23px;margin:auto;width:min(100%,500px)}
+.ticket{background:var(--paper);position:relative;color:var(--ink);padding:32px clamp(23px,3vw,40px) 25px;border-radius:4px 4px 0 0;box-shadow:0 18px 34px #02251b55,0 6px 6px #002b217a}
+.ticket:after,.ticket:before{height:10px;bottom:-9px;left:0;right:0;background:linear-gradient(135deg,var(--paper) 50%,transparent 50%) 0 0/18px 18px,linear-gradient(225deg,var(--paper) 50%,transparent 50%) 0 0/18px 18px}
+.ticket:before{bottom:auto;top:-9px;transform:rotate(180deg)}
+.tape{position:absolute;top:-17px;left:50%;transform:translateX(-50%) rotate(-5deg);width:116px;height:31px;background:repeating-linear-gradient(75deg,#e12e4a 0,#e12e4a 7px,#fff4d5 7px,#fff4d5 14px);z-index:3;opacity:.9;clip-path:polygon(0 0,100% 0,98% 20%,100% 40%,98% 60%,100% 82%,98% 100%,0 100%,2% 83%,0 60%,2% 40%,0 20%,2% 12%)}
+.stamp{gap:6px;color:#664b40;border-bottom:1px dashed #aa9d7e;padding-bottom:15px}
+.stamp span:last-child{text-align:right}
+#metrics h2,.titleRow h2,#manual h2{font:700 clamp(38px,3.8vw,56px)/1.03 var(--display);letter-spacing:-.055em;text-wrap:balance}
+#metrics h2{color:var(--red);margin:19px 0 9px}
+#metrics.good h2{color:var(--green)}
+#metrics p{font-size:16px;line-height:1.46;color:#354942;text-wrap:pretty}
+.totals{display:grid;grid-template-columns:repeat(3,1fr);padding:15px 0 19px;margin:4px 0 17px;border-bottom:1px dashed #aa9d7e}
+.totals div{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;border-left:1px solid var(--line);min-width:0}
+.totals div:first-child{border:0}
+.totals b{font:700 clamp(22px,2.1vw,30px)/1.1 var(--display);letter-spacing:-.03em}
+.totals small{font-size:12px;color:#65584b}
+.slotRow{gap:12px;margin:0 0 10px}
+.slotRow b{font-size:14px}
+.slotRow span{font-size:12px;color:#6b5b50;text-align:right}
+.capArray{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.day{border:1px solid #ccbea3;background:#fffdf4;border-radius:8px;overflow:hidden;text-align:center;padding:8px 0 0}
+.day.off{background:#fbe2e4;color:#942440;border-color:#e3bac1}
+.day .mono{font-size:11px}
+.day strong{display:block;font:700 20px/1.25 var(--display);letter-spacing:-.03em;padding:3px 0 5px}
+.day .pm{display:grid;grid-template-columns:1fr 1fr}
+.pm button{font-size:19px;color:var(--green);font-weight:bold;height:32px;border-top:1px solid #ccbea3}
+.pm button+button{border-left:1px solid #ccbea3}
+.pm button:not(:disabled):hover{background:#b3edbd60}
+.buttons{margin:21px 0 0;text-align:center}
+.action{background:var(--red);color:white;display:flex;justify-content:space-between;align-items:center;width:100%;border-radius:8px;padding:14px 21px;font-weight:700;font-size:19px;box-shadow:0 4px 0 #850f28;letter-spacing:-.015em}
+.action:after{content:'↗';font:24px/1 Arial}
+.action:hover{background:#ae1132}
+.action.plan{background:#006452;box-shadow:0 4px 0 #003f39}
+.action.plan:after{content:'↓'}
+.under{color:var(--wine);font-weight:700;font-size:14px;line-height:1.3;margin:20px auto 0;padding:4px 6px}
+.receiptBottom{gap:8px;margin-top:14px;padding-top:14px;border-top:1px dashed #aa9d7e}
+.dotted{font:700 13px/1.5 var(--mono);text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.dotted:hover{color:var(--red)}
+
+.desk{background:var(--paper)}
+.work{max-width:1180px;padding:58px 0 42px;scroll-margin-top:12px}
+#repo{color:#946047;overflow-wrap:anywhere}
+.titleRow{margin:8px 0 19px;gap:12px}
+.titleRow h2{color:#063c36}
+#downloads{gap:9px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:9px 14px;border:1px solid #22483f;border-radius:22px;font-size:14px;font-weight:bold}
+.chip.filled,.chip:hover{background:#063c36;color:var(--cream)}
+.chip.filled:hover{background:#036555}
+#agenda{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:11px;margin:27px 0}
+.agendaDay{background:#f7ecd5;border-radius:10px;border:1px solid #e6d3ac;min-height:166px;display:flex;flex-direction:column;overflow:hidden;padding-bottom:7px}
+.agendaDay .mono{margin:0 10px 6px;padding:13px 0 10px;border-bottom:1px dashed #bda680;font-size:12px}
+.agendaDay .mono b{letter-spacing:0;font:700 14px/1.2 Arial}
+.agendaDay.off{background:repeating-linear-gradient(45deg,#fbdcdd 0,#fbdcdd 6px,#ffe1e7 6px,#ffe1e7 14px);border-color:#edb8c2;color:var(--wine)}
+.empty{padding:10px;margin:auto;font:italic 22px/1.1 var(--display);text-align:center;letter-spacing:-.03em}
+.block{text-align:left;margin:3px 8px;padding:7px 9px;background:#fffdf6;border-radius:5px;border-left:4px solid var(--thread);font-weight:bold;font-size:13px;overflow-wrap:anywhere}
+.block span{display:block;color:#325048;font:12px/1.4 var(--mono);margin-bottom:3px}
+.block:hover{text-decoration:underline}
+#warn p{font-size:15px;max-width:800px;margin:10px 0}
+#warn p.alert{color:#8e0f32;background:#ffe4e1;padding:12px 15px;border-radius:9px;font-weight:bold}
+.tabsRow{margin:29px 0 15px;gap:12px;flex-wrap:wrap}
+.filters{gap:7px;flex-wrap:wrap}
+.filters button{font-size:14px;padding:10px 15px;font-weight:700;border-radius:22px;border:1px solid #b1b092}
+.filters button[aria-pressed=true]{color:white;background:#063c36;border-color:#063c36}
+.filters button:hover{border-color:var(--red)}
+.reserve{font-size:14px;font-weight:600}
+select{appearance:auto;background:#fffef7;color:var(--ink);border:1px solid #b1b092;border-radius:7px;padding:8px;min-height:37px;font-size:14px;font-weight:600}
+#rows{border-top:2px solid #2c463d;min-height:120px}
+.entry{border-bottom:1px solid #c5baa0;padding:16px 3px;scroll-margin-top:16px}
+.entry.focus{background:#ffe48840;box-shadow:-8px 0 0 #ffbc57;padding-left:9px}
+.job{gap:18px}
+.jobName{min-width:0;flex:1}
+.job h3{margin:3px 0 0;font:700 18px/1.3 Arial;letter-spacing:-.015em;overflow-wrap:anywhere}
+.eyebrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;color:#46605b;font:700 12px/1.4 var(--mono)}
+.idTag{color:var(--wine)}
+.eyebrow i{width:12px;height:12px;border-radius:50%;display:inline-block;background:var(--thread);border:1px solid #0002}
+.eyebrow b{color:#9e1931}
+.rowBtns{gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.rowBtns button{font-weight:bold;padding:10px 13px;border:1px solid #c7b89c;background:#fffef8;border-radius:7px;font-size:14px}
+.rowBtns button:hover{border-color:#106a58}
+.rowBtns button.on{border-color:#286150;background:#c9ebd9}
+.rowBtns button.hot{color:#a41432;border-color:#bf7793;background:#ffe4e3}
+.note{margin-top:7px;font-size:14px;color:#495f57;max-width:840px}
+.note strong{color:var(--wine)}
+.resume{margin:28px 0;text-align:right}
+#foot p{margin:8px 0;font-size:14px;color:#54685e}
+.redraw{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--cream);border-radius:8px;box-shadow:0 6px 26px #00242144;padding:12px 17px;font-size:14px;max-width:min(600px,96%);width:max-content;z-index:5;pointer-events:none}
+.redraw:empty{display:none}
+dialog{background:var(--paper);color:var(--ink);width:min(590px,92vw);padding:0;max-height:88svh;border:0;border-radius:18px}
+dialog::backdrop{background:#05261fd1}
+.inner{padding:29px;position:relative}
+#close{position:absolute;right:17px;top:17px;font-size:25px;border-color:#826b42}
+#manual h2{font-size:36px;margin:11px 26px 26px 0}
+#manual p{margin:12px 0}
+#manual h3{font-size:15px;margin-top:24px;color:var(--red)}
+@media(min-width:1041px) and (max-height:785px){
+ header{height:68px}#stage{padding-top:27px;padding-bottom:33px;min-height:0}
+ h1{font-size:clamp(35px,3.8vw,52px)}
+ .knitWrap{max-width:min(100%,68vh)}
+ .ticket{padding:28px 27px 20px}
+ .stamp{padding-bottom:11px}
+ #metrics h2{margin-top:14px;font-size:42px}
+ #metrics p{font-size:15px}
+ .totals{padding:13px 0;margin:3px 0 14px}
+ .buttons{margin-top:16px}
+ .under,.receiptBottom{margin-top:12px}
+}
+@media(max-width:1119px){
+ header,#stage,.work{width:calc(100% - 48px)}
+ #stage{grid-template-columns:1.04fr 1fr;padding-right:0;min-height:auto;gap:22px}
+ .ticket{padding:31px 23px 20px}
+ .stamp .mono{font-size:11px}
+ .brand span{font-size:13px}
+}
+@media(max-width:850px){
+ .brand span{display:none}
+ #stage{grid-template-columns:1fr;padding:22px 0 27px;gap:28px}
+ .knitWrap{width:min(76vw,480px)}
+ .counter{width:min(100%,570px)}
+ .caption h1{font-size:clamp(34px,6.6vw,47px)}
+ #origin{font-size:11px}
+ .work{padding-top:36px}
+ .titleRow{align-items:flex-start;flex-direction:column}
+ #agenda{grid-template-columns:1fr 1fr}
+ .agendaDay{min-height:100px}
+ .job{flex-wrap:wrap;gap:12px}
+ .jobName{flex-basis:100%}
+ .rowBtns{justify-content:flex-start}
+ .tools{gap:16px}
+}
+@media(max-width:540px){
+ header,#stage,.work{width:calc(100% - 32px)}
+ header{height:63px}
+ .wool{width:37px}
+ .brand b{font-size:31px}
+ .brand{gap:4px}
+ .tools{gap:12px}
+ .round{height:35px;width:35px;font-size:13px}
+ .link{font-size:12px}
+ #stage{padding-top:17px;gap:24px}
+ .knitWrap{width:92vw;max-width:420px;margin-top:0}
+ .caption h1{font-size:clamp(29px,8.35vw,37px);margin-top:4px}
+ .switch button{min-width:94px;min-height:32px;font-size:13px}
+ .ticket{padding:23px 18px 17px}
+ .tape{width:84px;height:22px}
+ .stamp .mono{font-size:10px;letter-spacing:.025em}
+ .stamp{padding-bottom:12px}
+ #metrics h2{font-size:clamp(32px,9vw,42px);margin-top:15px}
+ #metrics p{font-size:15px}
+ .totals{padding:12px 0 13px;margin:3px 0 11px}
+ .totals small{font-size:11px}
+ .day strong{font-size:17px}
+ .slotRow span{font-size:11px}
+ .capArray{gap:4px}
+ .pm button{height:37px}
+ .buttons{margin-top:16px}
+ .filters{gap:4px}
+ .filters button{font-size:13px;padding:9px 11px}
+ .dotted{font-size:12px}
+ .action{padding:13px 17px;font-size:18px}
+ .inner{padding:24px 20px}
+ .under{font-size:13px}
+ #downloads{gap:6px}
+ .chip{font-size:13px}
+ #agenda{grid-template-columns:1fr;gap:7px}
+ .agendaDay{min-height:0}
+ .agendaDay .mono{margin-bottom:2px}
+ .empty{padding:5px;font-size:19px}
+ .agendaDay .block{display:flex;align-items:center;gap:12px}
+ .block span{flex-shrink:0;margin:0;font-size:11px}
+ .rowBtns button,.rowBtns select{font-size:13px;padding:9px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:365px){
+ header{width:calc(100% - 24px)}
+ .wool{width:28px}.brand b{font-size:26px}
+ .tools{gap:9px}.link{line-height:1.2;font-size:12px;white-space:nowrap;min-height:37px}
+ .stamp .mono{font-size:9px;letter-spacing:0}
+ .totals b{font-size:18px}.day strong{font-size:16px}
+ .pm button{font-size:17px}
+}
+@media print{.showroom,.tools,.reserve,.rowBtns,#downloads,.filters,#foot,.redraw,.tabsRow{display:none!important}.desk{background:white}.work{width:100%;padding:0;color:black}.job,.entry,.agendaDay{break-inside:avoid}#agenda{grid-template-columns:repeat(2,1fr)}}
+/* Local list editor */
+#myWeek{display:flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 14px;border:1px solid #fff1bd7d;border-radius:20px;font-size:14px;font-weight:700;line-height:1.13}
+#myWeek:before{content:'+';color:var(--yellow);font-size:19px;font-weight:400;line-height:.7}
+#myWeek:hover{background:#ffffff16}
+#week{width:min(664px,95vw);max-height:92svh;border-radius:15px;overscroll-behavior:contain}
+#week:before{content:'';position:absolute;inset:0 0 auto;height:7px;background:repeating-linear-gradient(45deg,#df1639,#df1639 6px,#fff0cf 6px,#fff0cf 13px)}
+.measure{padding:30px 32px 26px;line-height:1.32}
+.measureTop{position:relative}
+.measureTop h2{font:700 clamp(28px,4vw,36px)/1.07 var(--display);letter-spacing:-.043em;margin:7px 40px 10px 0}
+.measureTop .mono{color:var(--red)}
+#weekClose{position:absolute;right:0;top:0;border-color:var(--line);font-size:21px}
+.measureHint,.measureCal p{font-size:14px;color:#42594f}
+.measureCal{display:flex;align-items:end;gap:14px;padding-top:16px}
+.measureCal label,.daysOff legend{font-weight:bold;font-size:14px}
+.measureCal label{width:205px;flex-shrink:0}
+.measureCal input{display:block;width:100%;margin-top:5px}
+.measureCal p{padding:0 0 2px}
+.measure input,.measure select{appearance:auto;padding:7px 8px;min-height:40px;font:inherit;font-size:15px;background:#fffdf5;border-radius:7px;border:1px solid #aeb5a5;color:var(--ink);min-width:0}
+.measure input:focus-visible{outline:3px solid #ec702d;outline-offset:1px}
+.daysOff{border:0;padding:0;min-width:0;margin:16px 0 18px}
+.daysOff legend{padding:0;margin:0 0 6px}
+.dayChoices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px}
+.checkDay{background:#fbf0d2;border:1px dashed #cdbfa3;border-radius:9px;display:grid;justify-items:center;gap:1px;padding:6px;min-height:72px}
+.checkDay span{font:700 11px/1.2 var(--mono);letter-spacing:.025em;text-transform:uppercase}
+.checkDay b{font:700 23px/1.05 var(--display)}
+.checkDay small{font-size:12px}
+.checkDay:hover,.discard:hover,#weekClose:hover{background:#e8dfc7}
+.checkDay[aria-pressed=true]{color:var(--cream);background:#07564b;border:1px solid #07564b}
+.checkDay[aria-pressed=true] small{font-weight:700;color:var(--yellow)}
+.measureTools,.measureEnd,.measureChooser,.measureAppend{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.measureTools{margin:0 0 10px}
+.measureTools h3{font:700 23px/1.1 var(--display);letter-spacing:-.035em}
+.smallLink{font-size:14px;color:var(--wine);text-decoration:underline;text-underline-offset:3px;font-weight:700;padding:4px 0}
+.measureRows{display:grid;gap:7px;max-height:190px;overflow:auto;padding:5px 5px 5px 4px;margin:-5px -5px 5px -4px;overscroll-behavior:auto}
+.taskLine{display:grid;align-items:center;grid-template-columns:minmax(0,1fr) 97px 144px 34px;gap:6px}
+.taskLine select{font-size:14px;padding:5px}
+.discard{font-size:21px;line-height:36px;border-radius:25px;color:var(--wine)}
+.measureAppend{margin-bottom:11px}
+.measureRows{scrollbar-color:#977e58 transparent;scrollbar-width:thin}
+#myAdd{margin-bottom:0;font-size:13px;min-height:33px;padding:5px 12px}
+#myAdd:hover{background:#f2e6c6}
+.formError{font-size:14px;color:var(--wine);font-weight:bold;margin:5px 0 0}
+.measureEnd{margin-top:14px;padding-top:15px;border-top:1px dashed #ad9d74}
+.measurePreview{font-size:15px;font-weight:bold;max-width:48%}
+#myApply{font-size:16px;width:auto;gap:16px;padding:11px 16px}
+@media(max-width:980px){.brand span{display:none}.tools{gap:15px}}
+@media(max-width:585px){
+ #myWeek{font-size:12px;padding:5px 10px;min-height:35px;gap:3px}
+ .tools{gap:8px}
+ #info{font-size:0;display:grid;place-items:center;width:35px;min-height:35px;line-height:1;border:1px solid #ffebcf80;border-radius:50%}#info:after{content:'?';font-size:16px}
+ .measure{padding:24px 16px}
+ .measureTop h2{font-size:28px}
+ .measureCal{display:block;padding-top:12px}
+ .measureCal label{width:100%;display:flex;align-items:center;gap:8px}
+ .measureCal input{margin:0;flex:1}
+ .measureCal p{padding:5px 0 0}
+ .measureHint,.measureCal p{font-size:13px}
+ .daysOff{margin:13px 0 16px}
+ .dayChoices{gap:5px}
+ .checkDay{padding:5px 1px;min-height:63px}
+ .checkDay small{font-size:11px}
+ .measureTools{flex-wrap:wrap}
+ .measureTools h3{font-size:20px}.smallLink{font-size:13px}
+ .taskLine{grid-template-columns:1fr minmax(0,1.42fr) 36px;gap:4px 6px;border-bottom:1px dashed #d1c7ab;padding-bottom:7px}
+ .taskLine .myTask{grid-column:span 2;font-size:16px}
+ .taskLine .discard{grid-column:3;grid-row:1}
+ .taskLine select{min-height:36px;font-size:14px}
+ .measureRows{max-height:181px}
+ .measureAppend .smallLink{font-size:12px}
+ .measureEnd{display:grid;gap:10px;padding-top:10px;margin-top:8px}
+ .measurePreview{max-width:none;font-size:14px;text-align:center}
+ #myApply{width:100%;gap:8px}
+}
+@media(max-width:405px){
+ .brand b{font-size:26px}.brand{gap:3px}.wool{width:27px}
+ .tools{gap:6px}
+ #myWeek{padding:4px 7px;font-size:12px;max-width:84px;text-align:center}
+ #myWeek:before{display:none}
+}
+@media(max-width:355px){.brand .wool{display:none}#myWeek{max-width:74px}.tools{gap:5px}.measureTop h2{font-size:24px}.measure{padding:23px 12px}.measureChooser{gap:5px}}
+@media(min-width:586px) and (max-height:805px){
+ #week{max-height:95svh}
+ .measure{padding:22px 28px 18px}
+ .measureCal{padding-top:10px}
+ .measureTop h2{margin:4px 40px 6px 0;font-size:31px}
+ .daysOff{margin:12px 0}
+ .measureRows{max-height:143px}
+ .measureEnd{margin-top:8px;padding-top:10px}
+ .measureAppend{margin-bottom:7px}
+}
+@media(min-width:586px) and (max-height:672px){
+ .measureRows{max-height:96px}
+}
+@media(max-width:585px) and (max-height:760px){
+ #week{max-height:96svh}
+ .measure{padding-top:20px;padding-bottom:15px}
+ .measureRows{max-height:131px}
+ .measureTop h2{margin-top:5px;margin-bottom:6px}
+ .daysOff{margin:9px 0}
+ .measureAppend{margin-bottom:6px}
+}</style>
+</head>
+<body>
+<div class="showroom" id="home">
+<div class="motes" aria-hidden="true"></div>
+<header><div class="brand">
+ <svg class="wool" aria-hidden="true" viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+ <circle cx="23" cy="31" r="20.5"/><path d="M3 32q11-14 32-16M3 39q19-19 38-18M8 44q17-17 35-18M13 18q3-4 9-5M9 29Q20 36 24 51M15 25q13 6 16 24M22 22q15 8 15 23M27 27q1 12 13 16M28 34q6 5 15 6M34 28Q46 41 55 42q12 2 4 9q-5 4-9 0q-4-5 1-13M27 11l2-7m8 12 9-12"/>
+ <circle cx="29" cy="3" r="1.6"/><circle cx="46" cy="3" r="1.6"/></svg>
+ <b>Overknit</b><span id="brandline"></span></div>
+ <div class="tools"><button id="myWeek" aria-haspopup="dialog"></button><button id="info" class="link"></button><button id="lang" class="round"></button></div></header>
+<main id="stage">
+ <div class="heroArt">
+   <div class="caption"><div id="origin" class="mono"></div>
+     <h1 id="tagline"></h1></div>
+   <div class="knitWrap"><canvas width="1520" height="1212" id="sweater" role="img"></canvas>
+      <svg class="flake flakeA" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M25 1V49M1 25H49M7 7L43 43M43 7L7 43M18 5L25 12L32 5M18 45L25 38L32 45M5 18L12 25L5 32M45 18L38 25L45 32"/>
+      </svg><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i><i class="spark s5"></i>
+   </div>
+   <div class="switch" role="group" id="switch"><button id="before" aria-pressed="true"></button><button id="after" aria-pressed="false"></button></div>
+ </div>
+ <div class="counter">
+  <article class="ticket">
+   <div class="tape"></div>
+   <div class="stamp"><span id="stub" class="mono"></span><span class="mono" id="period"></span></div>
+   <div id="metrics"></div>
+   <div id="caps"></div>
+   <div class="buttons"><button class="action" id="go"></button><button class="under" id="rush"></button></div>
+   <div class="receiptBottom"><button id="viewJobs" class="dotted"></button><button id="reset" class="dotted"></button></div>
+  </article>
+ </div>
+</main>
+</div>
+<section class="desk">
+ <div class="work" id="work">
+   <div class="kicker mono" id="repo"></div>
+   <div class="titleRow"><h2 id="heading"></h2><div id="downloads"></div></div>
+   <div id="warn"></div>
+   <div id="agenda"></div>
+   <div class="tabsRow"><div class="filters" id="filters"></div><label class="reserve" id="reserveLabel"></label></div>
+   <div id="rows"></div>
+   <div id="foot"></div>
+ </div>
+</section>
+<div class="redraw" id="live" role="status" aria-live="polite"></div>
+<dialog id="explain"><div class="inner"><button id="close" class="round" aria-label="Close">×</button><div id="manual"></div></div></dialog>
+<dialog id="week" aria-labelledby="weekHeading"></dialog>
+<script>/* Overknit. A deterministic agent that protects time away from work.
+ * One slot is 30 minutes. Jobs can pause at slot boundaries.
+ * No external packages, no telemetry and no network in this file. */
+(function(host,create){
+  if(typeof module==='object'&&module.exports)module.exports=create();
+  else host.Overknit=create();
+})(typeof globalThis==='undefined'?this:globalThis,function(){
+'use strict';
+const add=a=>a.reduce((s,n)=>s+n,0);
+const pad=n=>String(n).padStart(2,'0');
+const cap=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
+const date=(s,i=0)=>new Date(Date.parse(s+'T00:00:00Z')+86400000*i).toISOString().slice(0,10);
+const valid=s=>typeof s==='string'&&/^(19|20|21)\d\d-\d\d-\d\d$/.test(s)&&Number.isFinite(Date.parse(s))&&date(s)===s;
+const integer=(n,a,b)=>Number.isInteger(n)&&n>=a&&n<=b;
+function guard(ok,why){if(!ok)throw new Error(why)}
+function check(board){
+  guard(board&&valid(board.asOf),'A valid starting date is required');
+  guard(board.fetched===undefined||valid(board.fetched),'Invalid snapshot date');
+  guard(typeof board.repository==='string'&&/^[A-Za-z0-9._-]{1,100}\/[A-Za-z0-9._-]{1,100}$/.test(board.repository),'Expected owner/repository');
+  guard(Array.isArray(board.items)&&board.items.length<=100&&typeof board.truncated==='boolean','Expected a bounded board');
+  const ids=new Set();
+  for(const x of board.items){
+    guard(x&&Number.isSafeInteger(x.id)&&x.id>=1&&!ids.has(x.id),'Expected a unique positive issue number');
+    ids.add(x.id);
+    guard(typeof x.title==='string'&&x.title.trim().length>0&&[...x.title].length<=160,'Invalid issue title');
+    guard(Array.isArray(x.labels)&&x.labels.length<=30&&x.labels.every(t=>typeof t==='string'&&[...t].length<=80),'Invalid issue labels');
+    guard(valid(x.created)&&valid(x.updated)&&(x.due===null||valid(x.due)),'Invalid issue date');
+    guard(Number.isSafeInteger(x.comments)&&x.comments>=0,'Invalid comment count');
+  }
+  return ids;
+}
+function demo(alarm=false,italian=false){
+  const asOf='2026-12-28';
+  const lines=[
+    [627,'Restore missing apartment numbers','Ripristinare i numeri degli interni','P0','90m',0,6],
+    [626,'Fix the keyboard trap at checkout','Correggere il blocco della tastiera','priority:high','2h',1,5],
+    [621,'Teach the kiosk accented names','Accettare gli accenti al chiosco','bug','3h',2,9],
+    [612,'Print one total per delivery route','Stampare un totale per ogni percorso','priority:high','2h',3,4],
+    [604,'Export the stock report','Esportare il report di magazzino','report','1h',4,2],
+    [594,'Make it snow at checkout','Far nevicare alla cassa','nice to have','150m',null,8],
+    [591,'Knit a scarf for the receipt printer','Fare una sciarpa alla stampante','nice to have','3h',null,3],
+    [582,'Correct the reindeer size chart','Correggere la tabella taglie delle renne','bug','2h',null,1]
+  ];
+  if(alarm)lines.unshift([628,'Rescue the pickup QR codes','Rimettere in funzione i codici QR','P0','150m',1,2]);
+  return {repository:'snow-day/parcel-shop',asOf,truncated:false,items:lines.map(([id,en,it,label,time,by,msg])=>({
+    id,title:italian?it:en,labels:[label,'est:'+time],comments:msg,
+    created:date(asOf,-Math.min(20,628-id)),updated:date(asOf),due:by===null?null:date(asOf,by)
+  }))};
+}
+function policy(board,p={}){
+  const ids=check(board);
+  guard(p!==null&&typeof p==='object'&&!Array.isArray(p),'Expected a policy object');
+  const days=p.days===undefined?[4,6,4,4,0]:p.days;
+  guard(p.edits===undefined||(typeof p.edits==='object'&&p.edits!==null&&!Array.isArray(p.edits)),'Edits must be an object');
+  guard(Array.isArray(days)&&days.length===5&&days.every(v=>integer(v,0,16)),'Supply 5 capacities in half-hours, 0 to 16');
+  function chosen(a=[]){
+    guard(Array.isArray(a)&&a.every(n=>ids.has(n)),'Unknown issue number');
+    return [...new Set(a)].sort((a,b)=>a-b);
+  }
+  const pins=chosen(p.pins),skip=chosen(p.skip);
+  for(const k of pins)guard(!skip.includes(k),'An issue cannot be pinned and dropped');
+  const edits={};
+  for(const [k,v] of Object.entries(p.edits||{})){
+    guard(/^[1-9]\d*$/.test(k)&&ids.has(+k)&&integer(v,1,160),'Invalid estimate override');
+    edits[k]=v;
+  }
+  const reserve=p.reserve===undefined?0:p.reserve;
+  guard([0,10,25,50].includes(reserve),'Unsupported contingency');
+  return {days:days.slice(),pins,skip,edits,reserve};
+}
+function estimate(tags){
+  const explicit=[],sizes=[];
+  for(const s of tags){
+    let m=s.match(/^(?:time|estimate|est)\s*[:=]\s*(\d{1,4}(?:\.\d{1,2})?)\s*(m|min|h|hr|hours?)$/);
+    if(m&&+m[1]>0){
+      const minutes=+m[1]*(m[2].startsWith('h')?60:1);
+      explicit.push(cap(Math.ceil(minutes/30),1,100000));
+    }
+    m=s.match(/^(?:size|effort)\s*[:=]\s*(xs|s|m|l|xl|xxl)$/);
+    if(m)sizes.push(({xs:1,s:2,m:4,l:8,xl:16,xxl:32})[m[1]]);
+  }
+  if(explicit.length)return [Math.max(...explicit),'label'];
+  if(sizes.length)return [Math.max(...sizes),'size'];
+  if(tags.some(t=>/^(documentation|docs|typo)$/.test(t)))return [2,'guess'];
+  if(tags.some(t=>/^(feature|enhancement|epic)$/.test(t)))return [6,'guess'];
+  return [4,'guess'];
+}
+function tasks(board,p){
+  const dates=p.days.map((_,i)=>date(board.asOf,i));
+  const ceilings=p.days.map((_,i)=>add(p.days.slice(0,i+1)));
+  return board.items.map(x=>{
+    const tags=x.labels.map(s=>s.trim().toLowerCase());
+    const [est,origin]=estimate(tags);
+    const critical=tags.some(s=>/^(?:p0|urgent|blocker|critical|priority:\s*(?:critical|urgent|p0))$/.test(s));
+    const high=tags.some(s=>/^(?:p1|bug|high|priority:\s*(?:high|p1))$/.test(s));
+    const low=tags.some(s=>/^(?:p3|nice to have|low|priority:\s*low)$/.test(s));
+    const level=critical?3:high?2:low?0:1;
+    const early=x.due&&x.due<dates[0];
+    const by=x.due?cap(Math.round((Date.parse(x.due)-Date.parse(dates[0]))/86400000),0,4):4;
+    const age=cap(Math.floor((Date.parse(board.fetched||board.asOf)-Date.parse(x.created))/86400000),0,180);
+    const value=[2,8,15,20][level]+(x.due&&x.due<=dates[4]?14-2*by:0)+Math.min(3,Math.floor(age/14))+Math.min(2,Math.floor(x.comments/5));
+    const base=p.edits[x.id]||est;
+    return {...x,by,limit:ceilings[by],late:!!early,level,critical,value,base,
+      cost:Math.ceil(base*(100+p.reserve)/100),basis:p.edits[x.id]?'edit':origin,
+      pin:p.pins.includes(x.id),skip:p.skip.includes(x.id)};
+  }).sort((a,b)=>a.by-b.by||a.id-b.id);
+}
+function rank(entry,alt){
+  if(!alt)return 1;
+  return entry.pins-alt.pins||entry.critical-alt.critical||entry.value-alt.value||alt.used-entry.used;
+}
+function solve(all,capacity,must=null){
+  // Earliest deadline order is sufficient because all work is available
+  // immediately, there are no dependencies and every slot is interchangeable.
+  let dp=Array(capacity+1).fill(null);
+  dp[0]={pins:0,critical:0,value:0,used:0,ids:[]};
+  let seen=must===null;
+  for(const t of all){
+    if(t.skip)continue;
+    const force=t.id===must;
+    if(force)seen=true;
+    const next=force?Array(capacity+1).fill(null):dp.slice();
+    for(let b=0;b+t.cost<=t.limit;b++){
+      const v=dp[b]; if(!v)continue;
+      const option={pins:v.pins+Number(t.pin),critical:v.critical+Number(t.critical),
+        value:v.value+t.value,used:b+t.cost,ids:v.ids.concat(t.id)};
+      if(rank(option,next[option.used])>0)next[option.used]=option;
+    }
+    dp=next;
+  }
+  if(!seen)return null;
+  let best=null;
+  for(const item of dp)if(item&&rank(item,best)>0)best=item;
+  return best;
+}
+function fit(board,config={}){
+  const settings=policy(board,config),all=tasks(board,settings);
+  const capacity=add(settings.days);
+  const best=solve(all,capacity);
+  const chosen=all.filter(t=>best.ids.includes(t.id));
+  const later=all.filter(t=>!best.ids.includes(t.id)&&!t.skip).sort((a,b)=>Number(b.pin)-Number(a.pin)||b.level-a.level||a.by-b.by||a.id-b.id);
+  const skipped=all.filter(t=>t.skip),active=all.filter(t=>!t.skip);
+  const need=add(active.map(t=>t.cost));
+  const timeline=settings.days.map((n,i)=>({day:date(board.asOf,i),slots:n,used:0,blocks:[]}));
+  let d=0;
+  for(const t of chosen){
+    let rest=t.cost;
+    while(rest){
+      while(d<timeline.length&&timeline[d].slots===timeline[d].used)d++;
+      guard(d<=t.by,'A deadline was violated');
+      const w=timeline[d],duration=Math.min(rest,w.slots-w.used);
+      w.blocks.push({id:t.id,start:w.used,end:w.used+duration});w.used+=duration;rest-=duration;
+    }
+  }
+  let worst=0,pressure=-1;
+  for(let i=0;i<5;i++){
+    const gap=add(active.filter(t=>t.by<=i).map(t=>t.cost))-add(settings.days.slice(0,i+1));
+    if(gap>worst){worst=gap;pressure=i}
+  }
+  return {repository:board.repository,asOf:board.asOf,truncated:board.truncated,
+    settings,all,chosen,later,skipped,need,capacity,used:best.used,protected:best.pins,
+    score:{critical:best.critical,points:best.value},timeline,worst,pressure};
+}
+function costOf(plan,id){
+  const target=plan.later.find(t=>t.id===id);
+  if(!target)return null;
+  const alt=solve(plan.all,plan.capacity,id);
+  if(!alt)return {feasible:false,short:Math.max(0,target.cost-target.limit),by:target.by};
+  const removed=plan.chosen.filter(t=>!alt.ids.includes(t.id)).map(t=>t.id);
+  const added=plan.later.filter(t=>alt.ids.includes(t.id)).map(t=>t.id);
+  return {feasible:true,removed,added,used:alt.used,
+    missingPins:plan.protected-alt.pins,missingUrgent:plan.score.critical-alt.critical,delta:alt.value-plan.score.points};
+}
+function change(oldPlan,newPlan){
+  guard(oldPlan.repository===newPlan.repository,'Changes require the same repository');
+  const ids=x=>x.map(t=>t.id);
+  function fresh(a,b){const s=new Set(ids(b));return ids(a).filter(x=>!s.has(x))}
+  return {in:fresh(newPlan.chosen,oldPlan.chosen),out:fresh(oldPlan.chosen,newPlan.chosen),
+    arrived:fresh(newPlan.all,oldPlan.all),gone:fresh(oldPlan.all,newPlan.all),
+    delta:newPlan.used-oldPlan.used};
+}
+function duration(n,it=false){
+  return n%2===0?n/2+' h':(n===1?'30 min':Math.floor(n/2)+' h 30');
+}
+function clock(n){return pad(9+Math.floor(n/2))+':'+(n%2?'30':'00')}
+function clean(s){return String(s).replace(/[\u0000-\u001f\u007f-\u009f\u202a-\u202e\u2066-\u2069]/g,' ').replace(/\s+/g,' ').trim()}
+function summary(plan,it=false){
+  const f=n=>duration(n,it),L=(a,b)=>it?b:a;
+  const a=['OVERKNIT  /  '+plan.repository,'',plan.asOf+' – '+plan.timeline[4].day,
+    plan.repository==='local/my-week'?L('A draft for your own list. No messages sent.','Bozza per la tua lista. Nessun messaggio inviato.'):L('A plan for the open issues in this snapshot. No messages sent.','Piano per le richieste aperte nella copia locale. Nessun messaggio inviato.'),
+    L('Scheduled ','In programma ')+f(plan.used)+L(' of ',' su ')+f(plan.capacity),
+    L('Requested ','Richieste ')+f(plan.need)+'   ·   '+L('Deferred ','Rinviate ')+f(plan.need-plan.used)];
+  if(plan.truncated)a.push(L('Partial board. More records may exist.','Elenco parziale. Potrebbero esserci altre richieste.'));
+  const find=id=>plan.all.find(t=>t.id===id);
+  for(const day of plan.timeline){
+    a.push('',day.day+'   '+(day.slots?f(day.used)+' / '+f(day.slots):L('Day off','Giorno libero')));
+    for(const b of day.blocks)a.push(clock(b.start)+'–'+clock(b.end)+'   #'+b.id+'  '+clean(find(b.id).title));
+  }
+  a.push('',L('DEFERRED  /  Suggested text for review','RINVIATE  /  Testi suggeriti da rivedere'));
+  if(!plan.later.length)a.push(L('No deferrals.','Nessun rinvio.'));
+  for(const t of plan.later){
+    const c=costOf(plan,t.id);
+    a.push('',(t.pin?L('Unmet pin · ','Priorità non soddisfatta · '):'')+'#'+t.id+'  '+clean(t.title)+'  ·  '+f(t.cost));
+    if(!c.feasible)a.push(L('Needs another ','Mancano ')+f(c.short)+L(' by ',' entro il ')+plan.timeline[t.by].day+'.');
+    else a.push(L('Including it would displace ','Includerla farebbe uscire ')+c.removed.map(x=>'#'+x).join(', ')+'.');
+    a.push(L('I cannot fit #'+t.id+' into the current plan. Could we agree on a new date or reduce the scope?',
+             'Non riesco a inserire #'+t.id+' nel piano attuale. Possiamo concordare una nuova data o ridurre il lavoro?'));
+  }
+  if(plan.skipped.length)a.push('',L('Manually excluded ','Escluse manualmente ')+plan.skipped.map(t=>'#'+t.id).join(', '));
+  if(plan.all.some(t=>t.late))a.push('',L('Already overdue. Day one is a recovery target for ','Già scadute. Obiettivo di recupero nel primo giorno per ')+plan.all.filter(t=>t.late).map(t=>'#'+t.id).join(', '));
+  a.push('',L('Times are local, starting at 09:00. Estimates require review.','Orari locali dalle 09:00. Le stime vanno verificate.'));
+  return a.join('\n')+'\n';
+}
+function calendar(plan,stamp=new Date()){
+  // RFC 5545 floating local times. No organizer, attendees, URLs or alarms.
+  const esc=s=>clean(s).replace(/[\\;,]/g,'\\$&');
+  const encoder=new TextEncoder();
+  const fold=s=>{
+    let out='',length=0;
+    for(const c of s){
+      const size=encoder.encode(c).length;
+      if(length+size>75){out+='\r\n ';length=1}
+      out+=c;length+=size;
+    }
+    return out;
+  };
+  guard(plan.used>0,'An empty plan has no events');
+  const a=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Overknit//Fitting Room 1.0//EN','CALSCALE:GREGORIAN'];
+  const now=stamp.toISOString().slice(0,19).replace(/[-:]/g,'')+'Z';
+  for(const day of plan.timeline){
+    const time=n=>day.day.replaceAll('-','')+'T'+clock(n).replace(':','')+'00';
+    for(const b of day.blocks){
+      const t=plan.all.find(q=>q.id===b.id);
+      a.push('BEGIN:VEVENT','UID:ok-'+plan.repository.replace('/','_')+'-'+b.id+'-'+day.day+'@overknit.invalid',
+        'DTSTAMP:'+now,'DTSTART:'+time(b.start),'DTEND:'+time(b.end),'SUMMARY:#'+b.id+' '+esc(t.title),
+        'DESCRIPTION:Local focus block for '+esc(plan.repository)+' task '+b.id,
+        'CLASS:PRIVATE','STATUS:TENTATIVE','END:VEVENT');
+    }
+  }
+  a.push('END:VCALENDAR');
+  return a.map(fold).join('\r\n')+'\r\n';
+}
+return {fit,policy,check,demo,change,costOf,calendar,summary,clock,duration,date,clean};
+});</script>
+<script>/* A local fitting room. Data lives in the current document only. */
+(function(host){
+'use strict';
+const h=host.Overknit, el=id=>document.getElementById(id);
+function tomorrow(now=new Date()){
+  return h.date(new Date(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())).toISOString().slice(0,10),1);
+}
+function open(ctx,accept){
+ const dialog=el('week'),local=ctx.allowList,prior=ctx.custom,lang=ctx.it?'it-IT':'en-GB';
+ const l=(en,it)=>ctx.it?it:en;
+ const label=(d,full=false)=>new Date(d+'T12:00Z').toLocaleDateString(lang,{weekday:full?'long':'short',day:'numeric',month:full?'long':'short',timeZone:'UTC'}).replace(/\./g,'');
+ const safeFirst=tomorrow(),latest=h.date(safeFirst,365);
+ const old=ctx.board.asOf,initial=old>=safeFirst&&old<=latest?old:safeFirst;
+ const source=prior?ctx.board.items:[];
+ const slots=(prior||!local?ctx.policy.days:[4,6,4,4,0]).slice();
+ const free=slots.map(n=>!n);
+ const mk=(type,name='',text='')=>{const x=document.createElement(type);x.className=name;x.textContent=text;return x};
+ const button=(name,title,css='')=>{const x=mk('button',css,title);x.type='button';x.id=name;return x};
+ const option=(value,text)=>{const a=mk('option','',text);a.value=value;return a};
+ const aria=(b,n)=>b.setAttribute('aria-label',n);
+ const box=mk('div','measure'),top=mk('div','measureTop');
+ const close=button('weekClose','×','round');
+ aria(close,l('Cancel changes','Annulla modifiche'));
+ close.onclick=()=>dialog.close();
+ const head=mk('h2','',local?l('Your own five days','I tuoi cinque giorni'):l('Move the start date','Sposta la data iniziale'));
+ head.id='weekHeading';
+ top.append(mk('div','mono',l('Overknit  /  Fitting room','Overknit  /  Su misura')),head,close);
+ const hint=mk('p','measureHint',local?l('Add tasks, set a time estimate and pick days off. Your list stays in this tab.','Aggiungi le attività, stima i tempi e scegli i giorni liberi. La lista rimane in questa scheda.'):l('Plan ahead from the same saved issues. Their original due dates stay fixed.','Pianifica con la stessa copia delle attività. Le scadenze originali non cambiano.'));
+ top.append(hint);
+ const calendar=mk('div','measureCal');
+ const dateLbl=mk('label','',l('First day','Primo giorno'));
+ const date=mk('input');date.id='myStart';date.type='date';date.required=true;date.min=safeFirst;date.max=latest;date.value=initial;
+ dateLbl.append(date);
+ const time=mk('p','',l('Blocks start at 09:00 local time. Choose tomorrow or later.','I blocchi iniziano alle 09:00 locali. Puoi partire da domani.'));
+ calendar.append(dateLbl,time);
+ const field=mk('fieldset','daysOff');
+ field.append(mk('legend','',l('Keep these days free','Giorni da tenere liberi')));
+ const toggles=mk('div','dayChoices');field.append(toggles);
+ const list=mk('div','measureRows'),tools=mk('div','measureTools'),choices=mk('div','measureChooser');
+ const subtitle=mk('h3','',l('Your tasks','Le tue attività'));
+ const sample=button('myExample',l('Fill with a sample','Carica esempio'),'smallLink');
+ const clear=button('myClear',l('Clear list','Svuota lista'),'smallLink');
+ const add=button('myAdd',l('+ Add a task','+ Aggiungi attività'),'chip');
+ const stripe=mk('div','measureAppend'),nextRows=button('myMore','','smallLink');stripe.append(add,nextRows);
+ const preview=mk('div','measurePreview');preview.id='myStats';preview.setAttribute('role','status');
+ const issue=mk('p','formError');issue.id='myError';issue.setAttribute('role','alert');
+ const go=button('myApply',local?l('Try on my week','Prova il mio maglione'):l('Replan these days','Ricalcola il piano'),'action');
+ const end=mk('div','measureEnd');
+ const help=mk('p','measureHint',l('Adjust daily hours and priorities in the plan. Reloading clears your changes.','Nel piano puoi regolare orari e priorità. Ricaricando la pagina perdi le modifiche.'));
+ choices.append(sample,clear);
+ tools.append(subtitle,choices);
+ end.append(preview,go);
+ box.append(top,calendar,field);
+ if(local)box.append(tools,list,stripe);
+ box.append(help,issue,end);
+ dialog.replaceChildren(box);
+ dialog.onclose=()=>{dialog.replaceChildren();dialog.onclose=null};
+ let next=source.reduce((n,x)=>Math.max(n,x.id+1),1),rows=[];
+ function goodDate(){return date.validity.valid&&date.value>=safeFirst&&date.value<=latest}
+ function dates(){return Array.from({length:5},(_,i)=>h.date(goodDate()?date.value:initial,i))}
+ function rebuild(){
+   const w=dates();
+   toggles.replaceChildren(...w.map((d,i)=>{
+     const x=button('freeDay'+i,'','checkDay');
+     x.append(mk('span','',label(d).split(' ')[0]),mk('b','',String(Number(d.slice(-2)))),mk('small','',free[i]?l('Off','Libero'):l('Work','Lavoro')));
+     aria(x,l('Day off, ','Giorno libero, ')+label(d,true));
+     x.setAttribute('aria-pressed',String(free[i]));
+     x.onclick=()=>{free[i]=!free[i];rebuild();el('freeDay'+i).focus({preventScroll:true})};
+     return x;
+   }));
+   for(const r of rows){
+      const by=r.when.value||'';
+      r.when.replaceChildren(option('',l('No deadline','Nessuna data')),...w.map((d,i)=>option(String(i),label(d))));
+      r.when.value=by;
+   }
+   refresh();
+ }
+ function cleaned(r){return h.clean(r.name.value)}
+ function material(){
+   const ds=dates(),items=rows.filter(cleaned).map(r=>({
+     id:r.id,title:cleaned(r),created:ds[0],updated:ds[0],due:r.when.value===''?null:ds[+r.when.value],
+     labels:['est:'+(+r.duration.value*30)+'m'],comments:0
+   }));
+   const days=slots.map((s,i)=>free[i]?0:s||4);
+   const b=local?{asOf:ds[0],repository:'local/my-week',truncated:false,items}:{...ctx.board,asOf:ds[0]};
+   const ids=new Set(items.map(x=>x.id)),cfg=ctx.policy;
+   const p=local?{days,skip:prior?cfg.skip.filter(n=>ids.has(n)):[],pins:prior?cfg.pins.filter(n=>ids.has(n)):[],reserve:prior?cfg.reserve:0}:{...cfg,days};
+   return [b,h.policy(b,p)];
+ }
+ function scrollHint(){
+   const overflow=list.scrollHeight-list.clientHeight>2;
+   const nearEnd=list.scrollHeight-list.clientHeight-list.scrollTop<4;
+   nextRows.hidden=!overflow;
+   nextRows.textContent=nearEnd?l('Back to first ↑','Torna su ↑'):l('More tasks ↓','Scorri la lista ↓');
+ }
+ list.onscroll=scrollHint;
+ nextRows.onclick=()=>{
+   const atBottom=list.scrollHeight-list.clientHeight-list.scrollTop<4;
+   list.scrollTop=atBottom?0:list.scrollTop+Math.max(1,list.clientHeight-48);scrollHint();
+ };
+ function refresh(){
+   subtitle.textContent=l('Your tasks','Le tue attività')+(rows.length>1?' · '+rows.length:'');
+   scrollHint();
+   add.disabled=rows.length>=100;
+   clear.hidden=!rows.some(cleaned);
+   sample.hidden=!clear.hidden;
+   issue.textContent='';
+   const [b,p]=material(),out=h.fit(b,p),hr=n=>String(n/2).replace('.',ctx.it?',':'.')+' h';
+   const text=l('Planned ','In piano ')+hr(out.used)+l(' of ',' su ')+hr(out.need)+l(' requested',' richieste');
+   preview.textContent=local&&!b.items.length?l('One task is enough to start.','Basta una sola attività.'):text+'  ·  '+out.later.length+l(' later',out.later.length===1?' rinviata':' rinviate');
+   if(!goodDate())issue.textContent=l('Select a valid first day within the next year.','Scegli una data valida entro il prossimo anno.');
+   go.disabled=!goodDate()||(local&&!b.items.length);
+ }
+ function push(title='',cost=2,deadline='',id=next++){
+    if(rows.length>=100)return;
+    const slot=mk('div','taskLine'),name=mk('input'),duration=mk('select'),when=mk('select'),del=button('myDrop'+id,'×','discard');
+    const serial=' #'+id;
+    name.className='myTask';name.type='text';name.maxLength=140;name.autocomplete='off';name.spellcheck=false;name.value=title;
+    name.placeholder=l('Task name','Nome attività');aria(name,l('Task','Attività')+serial);
+    aria(duration,l('Time estimate','Durata')+serial);aria(when,l('Finish by','Scadenza')+serial);
+    aria(del,l('Remove task','Elimina attività')+serial);
+    const values=Array.from({length:16},(_,i)=>i+1).concat([20,24,32,40,48,64,80,120,160]);
+    if(!values.includes(cost))values.push(cost);
+    for(const n of values.sort((a,b)=>a-b))duration.append(option(n,h.duration(n,ctx.it)));
+    duration.value=String(cost);
+    when.append(option(deadline,''));
+    const r={id,name,duration,when,slot};rows.push(r);
+    slot.append(name,duration,when,del);list.append(slot);
+    del.onclick=()=>{
+       const pos=rows.indexOf(r);
+       rows.splice(pos,1);slot.remove();if(!rows.length)push();
+       rebuild();rows[Math.min(pos,rows.length-1)].name.focus();
+    };
+    name.oninput=refresh;duration.onchange=refresh;when.onchange=refresh;
+    name.onkeydown=e=>{
+       if(e.key==='Enter'&&!e.isComposing){e.preventDefault();const n=rows.indexOf(r);if(n===rows.length-1&&cleaned(r)&&rows.length<100)push();rebuild();rows[Math.min(n+1,rows.length-1)].name.focus()}
+    };
+    return r;
+ }
+ date.oninput=rebuild;
+ add.onclick=()=>{const r=push();rebuild();if(r)r.name.focus()};
+ clear.onclick=()=>{list.replaceChildren();rows=[];push();rebuild();rows[0].name.focus()};
+ sample.onclick=()=>{
+   list.replaceChildren();rows=[];
+   const tasks=[
+     [l('Collect the train tickets','Ritirare i biglietti del treno'),1,0],
+     [l('Finish the article','Finire l’articolo'),8,2],
+     [l('Wrap six presents','Preparare sei pacchetti'),3,3],
+     [l('Edit the photographs','Selezionare le fotografie'),6,''],
+     [l('Buy ingredients for dinner','Fare la spesa per la cena'),2,1],
+     [l('Write thank-you cards','Scrivere i biglietti di ringraziamento'),4,'']
+   ];
+   for(const a of tasks)push(...a);
+   rebuild();list.firstElementChild.scrollIntoView({block:'nearest'});
+ };
+ go.onclick=()=>{
+   if(!goodDate())return;
+   const [b,p]=material();
+   if(local&&!b.items.length)return;
+   dialog.close();accept(b,p);
+ };
+ if(prior)for(const item of source){
+   const task=ctx.plan.all.find(t=>t.id===item.id);
+   push(task.title,task.base,task.due===null?'':task.by,task.id);
+ }
+ if(local&&!rows.length)push();
+ rebuild();
+ dialog.showModal();dialog.scrollTop=0;scrollHint();close.focus({preventScroll:true});
+}
+host.OverknitWeek={open,tomorrow};
+})(window);</script>
+<script>/* Overknit — yarn, relaxed sleeves and a very busy cat. 
+ * All paths, jacquard patterns and knitted-loop sprites are authored here.
+ * The same renderer runs offline in Chrome and a local canvas test. */
+(function(host,create){
+ if(typeof module==='object'&&module.exports)module.exports=create();
+ else host.Knit=create();
+})(typeof globalThis==='undefined'?this:globalThis,function(){
+'use strict';
+const W=760,H=606,T=2*Math.PI;
+const color={
+ R:'#e3253c',J:'#bc002e',D:'#790e35',G:'#005744',B:'#032d2e',
+ K:'#32142f',N:'#1b1221',C:'#fff1c8',W:'#fff9e6',M:'#bcd9c0',
+ Y:'#ffd837',A:'#ff9c18',O:'#dd5e15',Q:'#bd3018',P:'#ff7ba7',
+ F:'#fa29ab',L:'#aadc27',U:'#2985ef',V:'#9a65e5',S:'#28dcbe'
+};
+const decor=['Y','S','F','L','V','A','P','U'];
+const c=(x,m=1)=>Math.max(0,Math.min(m,x));
+function rand(i){let z=Math.imul(i^0x8feaab5b,0x5384cc13);z=Math.imul(z^(z>>>15),0x6a280109);return ((z^(z>>>14))>>>0)/4294967296}
+function rgb(hex,d=1){
+ const n=parseInt(hex.slice(1),16);return 'rgb('+[n>>16,(n>>8)&255,n&255].map(v=>Math.round(c(v*d,255))).join(',')+')';
+}
+function curve(p,x0,y0,x1,y1,x2,y2,stroke,w){
+ p.beginPath();p.strokeStyle=stroke;p.lineWidth=w;p.moveTo(x0,y0);p.quadraticCurveTo(x1,y1,x2,y2);p.stroke();
+}
+function oval(p,x,y,w,h,fill,angle=0){
+ p.fillStyle=fill;p.beginPath();p.ellipse(x,y,w,h,angle,0,T);p.fill();
+}
+function poly(p,xy,fill){
+ p.fillStyle=fill;p.beginPath();p.moveTo(...xy[0]);
+ for(let i=1;i<xy.length;i++)p.lineTo(...xy[i]);p.closePath();p.fill();
+}
+function star(p,x,y,r,col,rot=0,a=4){
+ const pts=[];
+ for(let i=0;i<2*a;i++){const t=rot+Math.PI*i/a,m=i%2?r*.25:r;pts.push([x+m*Math.cos(t),y+m*Math.sin(t)])}
+ poly(p,pts,col);
+}
+function pad(p,x,y,w,h,r,fill){
+ p.beginPath();p.roundRect(x,y,w,h,r);p.fillStyle=fill;p.fill()
+}
+const letters={
+ '0':['01110','10001','10011','10101','11001','10001','01110'],
+ '1':['00100','01100','00100','00100','00100','00100','01110'],
+ '2':['01110','10001','00001','00010','00100','01000','11111'],
+ '3':['11110','00001','00001','01110','00001','00001','11110'],
+ '4':['00010','00110','01010','10010','11111','00010','00010'],
+ '5':['11111','10000','11110','00001','00001','10001','01110'],
+ '6':['01110','10000','10000','11110','10001','10001','01110'],
+ '7':['11111','00001','00010','00100','01000','01000','01000'],
+ '8':['01110','10001','10001','01110','10001','10001','01110'],
+ '9':['01110','10001','10001','01111','00001','00001','01110'],
+ 'H':['10001','10001','10001','11111','10001','10001','10001'],
+ '+':['00000','00100','00100','11111','00100','00100','00000'],
+ '.':['0','0','0','0','0','1','1'],
+ 'K':['10001','10010','10100','11000','10100','10010','10001'],
+ 'O':['01110','10001','10001','10001','10001','10001','01110'],
+ '!':['1','1','1','1','1','0','1']
+};
+function textPattern(t){
+ let rows=Array(7).fill('');
+ for(const k of t){const glyph=letters[k];if(!glyph)continue;
+   rows=rows.map((r,j)=>r+(r?'0':'')+glyph[j]);}
+ return rows;
+}
+function makeLoops(make){
+ const shades=9,keys=Object.keys(color),span=20;
+ const cv=make(span*shades,span*keys.length),p=cv.getContext('2d');
+ p.lineCap='round';p.lineJoin='round';
+ const map={};
+ keys.forEach((key,i)=>{
+   map[key]=i;
+   for(let j=0;j<shades;j++){
+     const v=color[key],a=.56+j*.068;
+     p.save();p.translate(span*j,span*i);
+     p.fillStyle=rgb(v,.50*a);p.fillRect(0,0,20,20);
+     for(const side of [-1,1]){
+       const f=d=>rgb(v,a*d);
+       const line=(width,d,dx=0,dy=0)=>curve(p,10+side*7+dx,2.4+dy,10+side*6+dx,11+dy,10+side*1.1+dx,17+dy,f(d),width);
+       line(9.2,.39);line(7.7,.78);line(6.3,1);line(2.5,1.22,-1.3,-1.2);
+       for(let s=0;s<4;s++){
+         const k=10+side*(7.4-s*1.1),y=4+s*3;
+         curve(p,k-1.6,y-2.2,k,y,k+2.7,y+1.6,f(.9),.48);
+       }
+     }
+     p.restore();
+   }
+ });
+ function put(x,y,k,light,width=5,height=5){
+   const b=Math.round(c((light-.56)/.068,8));
+   this.drawImage(cv,b*span,map[k]*span,span,span,x-width*.54,y-height*.555,width*1.08,height*1.11);
+ }
+ return put;
+}
+const snow=['...x.x...','.x..x..x.','..x.x.x..','x..xxx..x','.xxxxxxx.','x..xxx..x','..x.x.x..','.x..x..x.','...x.x...'];
+const heart=['.xx.xx.','xxxxxxx','xxxxxxx','.xxxxx.','..xxx..','...x...'];
+const tree=['...Y...','...G...','..GLG..','.GGGGG.','..GGG..','.GGGLG.','GGGGGGG','...O...'];
+function icon(m,x,y){
+  if(y<0||y>=m.length||x<0||x>=m[y].length)return null;
+  const a=m[y][x];return a==='.'?null:a;
+}
+function zig(i,j){
+ const off=((i%12)+12)%12,k=Math.abs(off-6);
+ if(j===0||j===8)return 'C';
+ if(j===1||j===7)return off%2?'R':'J';
+ const d=Math.abs(4-j);
+ return k===d||k===6-d?'C':d===0&&(k===2||k===4)?'Y':(k+d)%3?'G':'B';
+}
+function cat(x,y){
+  // Absolute coordinates from top-centre. Ears, alternating fur and bib.
+  let a=Math.abs(x),col=null;
+  const ear=y>=27&&y<45&&a<=21-Math.floor((y-27)/4)&&a>=19-(y-27)*1.12;
+  if(ear)col=a>19-(y-27)*.18||a<20-(y-27)*1.12||y<30?'K':a>18-(y-27)*.16?'A':'P';
+  const face=(x/19)**2+((y-49)/16.6)**2;
+  const bib=y>=58&&y<=71&&a<12+(y-58)*.35;
+  if(bib)col=a>=11+(y-58)*.35?'K':a<6+(y%3)?'W':(y+a)%4===1?'O':'A';
+  if(face<=1.05){
+    col=face>.936?'K':(x<0||y<53)?'A':'C';
+    if(face<.94&&x>3&&y>33&&a+y<58)col='C';
+    if(face<.93&&y<=41&&a<7&&y<41-a%3&&a%5<=2)col='O';
+    if(face<.93&&a>=13&&(y===43||y===48||y===51||y===52))col='O';
+    if(face<.94&&y>=48&&a<=Math.min(14,(y-46)*1.27))col='W';
+    if(((a-8)/7.6)**2+((y-47)/7.1)**2<1)col='K';
+    if(((a-8)/6.7)**2+((y-47)/6.3)**2<1)col='W';
+    if(y>=53&&y<=54&&a<=3-(y-53))col='P';
+    if((a<=1&&y===55)||(a>0&&a<4&&y===56)||(a===4&&y===55))col='K';
+    if(a<=3&&y>=57&&y<=60&&(y<60||a<=2))col=y>58&&a<2?'F':'K';
+    if(a>=12&&a<=14&&y===55)col='P';
+  }
+  if(a>=13&&a<=23&&[52-Math.round((a-14)*.24),55,56+Math.round((a-12)*.28)].includes(y))col='K';
+  if(a<=12&&y>=63&&y<68&&a<10+(y%2))col=(((x+2)>>2)&1)?'S':'G';
+  if(x>=-12&&x<=-8&&y>=65&&y<71)col=y%3?'G':'L';
+  if(y>=65&&y<=71&&Math.abs(a-12)<=3-(y===65?2:0))col=y===65||Math.abs(a-12)===3?'K':y>=69&&a%2?'M':'C';
+  return col;
+}
+function bodyPattern(x,y,mark){
+ const a=Math.abs(x),i=x+36;
+ if(y<9)return i%2?'D':'J';
+ if(y<=17)return zig(i,y-9);
+ if(y<=25){
+   const k=i%12;
+   if(y===25)return 'C';
+   if((a+y)%8===0&&k>7)return 'Y';
+   let bit=icon(heart,k-2,y-18);return bit?'C':'R';
+ }
+ if(y>=82&&y<=90)return zig(i,y-82);
+ if(y>=91)return y===91?'J':i%2?'J':'R';
+ if(y===26||y===81||y===71)return 'K';
+ if(y>=72){
+    let xx=x+Math.floor(mark[0].length/2);
+    if(mark[y-73]&&mark[y-73][xx]==='1')return 'C';
+    const dx=Math.abs(a-25);
+    if(y>73&&y<80&&dx+Math.abs(y-76)<=3)return dx+Math.abs(y-76)===2?'L':'Y';
+    return 'J';
+ }
+ const pet=cat(x,y);if(pet)return pet;
+ const f=icon(snow,a-23,y-33)||icon(snow,a-22,y-56);
+ if(f)return 'C';
+ if(a<=6&&y>=27&&y<=33&&Math.abs(y-30)+a<=3)return y===30||!a?'Y':'C';
+ if((x+2*y)%13===0&&y%2===0)return 'C';
+ if((x+5*y)%11===0&&y%3===0)return 'F';
+ return y%6===1?'J':'R';
+}
+function body(p,loop,data){
+ const label=data.label,mark=textPattern(label);
+ const shirt=new Path2DShim();
+ const halfwidth=y=>y<14?79+6.08*y:y<38?164-.55*(y-14):y<90?151+3*Math.sin((y-39)*.07):y>94?146:148;
+ const pos=(u,y)=>[380+u*halfwidth(y)+2.5*Math.sin(.11*y),46+4.55*y+Math.abs(u)**2*(y>20?4:6)+5*Math.cos(u*2.7)];
+ for(let j=0;j<=99;j++)shirt.add(pos(-1,j));
+ for(let j=99;j>=0;j--)shirt.add(pos(1,j));
+ p.save();
+ p.shadowColor='rgba(16,0,13,.52)';p.shadowOffsetY=12;p.shadowBlur=18;
+ poly(p,shirt.xy,'#650e26');p.restore();
+ for(let j=98;j>=0;j--){
+   // In the shoulder the slope of each row supports a padded seam.
+   for(let i=-36;i<=36;i++){
+     let u=i/36, [x,y]=pos(u,j);
+     const fold=.9+.056*Math.sin(13*u+.035*j)+.034*Math.cos(u*18-j*.031)+.13*Math.cos(u*2.2)-.22*Math.pow(Math.abs(u),7);
+     const br=fold+.045*(rand((j+177)*9+i)-.5)+(j>=91?(i%2===0?.025:-.093):0);
+     loop.call(p,x,y,bodyPattern(i,j,mark),br,2*halfwidth(j)/72+0.57,5.25);
+   }
+ }
+ // Recessed neck, ribbing and a cast shadow over the yoke.
+ const x=380,y=51;
+ p.save();p.shadowColor='#610922c0';p.shadowBlur=7;p.shadowOffsetY=7;
+ oval(p,x,y+14,84,37,'#750a2e');p.restore();
+ oval(p,x,y-1,78,32,'#052623');
+ for(let i=0;i<80;i++){
+   const a=i/80*T;
+   const shade=(.73+.24*Math.cos(a+.4))*(i%2?.8:1);
+   curve(p,x+62*Math.sin(a),y-23*Math.cos(a),x+76*Math.sin(a),y+9-27*Math.cos(a),x+86*Math.sin(a),y+13-34*Math.cos(a),rgb(i%2?color.G:color.S,shade),5.95);
+ }
+ oval(p,x,y,61,23,'#310c21');oval(p,x,y+4,58,18,'#210c17');
+ for(let i=0;i<47;i++){
+   const a=i/46*Math.PI;
+   curve(p,x+63*Math.cos(a),y+22*Math.sin(a),x+75*Math.cos(a),y+14+27*Math.sin(a),x+85*Math.cos(a),y+15+34*Math.sin(a),rgb(i%2?color.G:color.S,.74+.16*Math.sin(a)),5.1);
+ }
+ // Pinprick highlights in the cat's eyes. The pupils follow the fit.
+ for(const side of [-1,1]){
+   const [ex,ey]=pos(side*8/36,47);
+   const shift=side*(-1-6*(1-data.r));
+   oval(p,ex+shift,ey-2,14.2,19.5,'#26112a',-.11*side);
+   oval(p,ex+shift-4.2,ey-10,4.7,5.2,'#fffada');
+   oval(p,ex+shift+4.5,ey+4,2.1,2.1,'#ffb946');
+ }
+ const cord=[[235,178],[276,207],[311,195],[347,188],[392,175],[433,184],[461,211],[511,194],[533,176]];
+ garland(p,cord,1,1);
+ for(let k=0;k<2;k++){
+   let x0=380+(k?-100:100),y0=351;
+   bell(p,x0,y0,(k?-.23:.4),.84);
+ }
+}
+function Path2DShim(){this.xy=[];this.add=v=>this.xy.push(v)}
+function bell(p,x,y,angle,scale){
+ p.save();p.translate(x,y);p.rotate(angle);p.scale(scale,scale);
+ p.lineCap='round';
+ p.strokeStyle='#7f3921';p.lineWidth=4;p.beginPath();p.arc(0,-12,6,0,T);p.stroke();
+ oval(p,1,3,14,14,'#5d1735');
+ const g=p.createRadialGradient(-4,-6,1,1,3,15);
+ g.addColorStop(0,'#fff9c6');g.addColorStop(.38,'#ffdf31');g.addColorStop(.76,'#ffa306');g.addColorStop(1,'#a24e0e');
+ oval(p,0,0,14,14,g);curve(p,-14,0,-1,5,14,0,'#ffed50',3);
+ curve(p,-6,6,-3,9,7,9,'#552337',2.4);
+ oval(p,-6,6,2.4,2.7,'#762d20');oval(p,7,9,2,2.2,'#762d20');
+ p.restore();
+}
+function garland(p,pts,scale,phase){
+ p.save();p.lineCap='round';
+ for(let i=1;i<pts.length;i++){
+    const [x,y]=pts[i-1],[u,v]=pts[i];
+    curve(p,x,y,(x+u)/2,(y+v)/2+12*scale,u,v,'#311431',3.3*scale);
+    curve(p,x,y-1,(x+u)/2,(y+v)/2+11*scale,u,v-1,'#066444',1.5*scale);
+ }
+ for(let i=0;i<pts.length;i++){
+   const [x,y]=pts[i];p.save();p.translate(x,y);p.scale(scale,scale);
+   const a=.43*Math.sin(9*i+3);p.rotate(a);
+   pad(p,-4,-1,8,7,1.4,'#102529');
+   const col=['#f6fc20','#33eeff','#ff3ed0','#84fe4c','#ffc546'][i%5];
+   const glow=p.createRadialGradient(0,12,1,0,12,22);
+   glow.addColorStop(0,col+'ce');glow.addColorStop(1,col+'00');oval(p,0,12,22,22,glow);
+   oval(p,0,12,5.2,8.5,col);
+   oval(p,-1.2,10.5,2.1,4.8,'#fffcd7');
+   if(i%3===phase)star(p,4,14,7,'#fffae5',.24);
+   p.restore();
+ }
+ p.restore();
+}
+function knots(r){
+ // A continuous cubic profile, reparametrised by arc length. Rows on
+ // the outside of an elbow stretch while inside loops bunch together.
+ const path=[[136,145],[187,160],[233,214],[251,279],[261,338],[272,392],[279,439],[264,480],[226,511],[173,525],[119,523],[73,511],[38,492]];
+ const d=[0],pts=[];
+ const at=i=>path[Math.min(path.length-1,Math.max(0,i))];
+ for(let i=0;i<path.length-1;i++){
+   const a=at(i-1),b=at(i),c=at(i+1),e=at(i+2);
+   for(let j=0;j<20;j++){
+     const t=j/20;
+     const q=b.map((v,k)=>.5*(2*v+(-a[k]+c[k])*t+(2*a[k]-5*v+4*c[k]-e[k])*t*t+(-a[k]+3*v-3*c[k]+e[k])*t*t*t));
+     if(pts.length){
+       const end=pts.at(-1);d.push(d.at(-1)+Math.hypot(end[0]-q[0],end[1]-q[1]));
+     }
+     pts.push(q);
+   }
+ }
+ const length=314+249*r,step=4.8,rows=Math.round(length/step);
+ function find(t){
+   let i=1;while(i<d.length-1&&d[i]<t)i++;
+   const u=c((t-d[i-1])/(d[i]-d[i-1]));
+   return pts[i].map((x,k)=>x*u+(1-u)*pts[i-1][k]);
+ }
+ const records=[];
+ for(let i=0;i<=rows;i++){
+   const k=i*length/rows,a=find(k-7),b=find(k+7),xy=find(k);
+   const angle=Math.atan2(b[1]-a[1],b[0]-a[0]);
+   const radius=62-14*(1-Math.exp(-k/230))-4*c((i-rows+12)/4);
+   records.push({xy,angle,radius,point:s=>[xy[0]-s*Math.sin(angle),xy[1]+s*Math.cos(angle)]});
+ }
+ return records;
+}
+function sleeve(p,loop,rows,side,data){
+ p.save();p.translate(380,0);p.scale(side,1);
+ const n=rows.length-1;
+ const l=rows.map(b=>b.point(-b.radius)),q=rows.map(b=>b.point(b.radius)).reverse();
+ p.save();p.shadowColor='#260a20af';p.shadowOffsetY=10;p.shadowBlur=19;poly(p,l.concat(q),'#a80d32');p.restore();
+ const slots=data.patches||[];
+ for(let i=0;i<=n;i++){
+   const row=rows[i],a=rows[Math.max(0,i-1)],b=rows[Math.min(n,i+1)];
+   p.save();p.translate(...row.xy);p.rotate(row.angle-Math.PI/2);
+   for(let u=-11;u<=11;u++){
+     const tr=u/11;
+     const x=-tr*row.radius;
+     const phase=(i+1)%36,z=n-i;
+     let hue;
+     if(z<10)hue=u%2?'G':'S';
+     else if(z===10||z===13)hue='C';
+     else if(z<13)hue='R';
+     else if(phase<=8)hue=zig(u+4,phase);
+     else if(phase<=19){
+       const k=icon(snow,u+4,phase-10);
+       hue=k?'C':Math.abs(u)>7?(((i+u)%4)?'J':'Y'):'R';
+     } else if(phase<=22)hue=phase%2?'Y':'C';
+     else if(phase<=31)hue=icon(tree,u+3,phase-24)||((i+u)%4?'C':'W');
+     else hue=phase%2?'F':'C';
+     if(z>=14&&Math.abs(u)>8&&slots.length){
+       let id=slots[Math.min(slots.length-1,Math.floor((i/(n-13))*slots.length))];
+       hue=decor[Math.abs(id)%decor.length];
+     }
+     const w=2*row.radius/22;
+     const lo=a.point(tr*a.radius),hi=b.point(tr*b.radius);
+     const dh=Math.hypot(lo[0]-hi[0],lo[1]-hi[1])/(i===0||i===n?1:2);
+     let shade=.94-.24*tr*tr-.067*tr*side+.078*Math.sin(i*.27+tr*.9)+.039*rand(i*21+u+12);
+     if(z<10&&u%2)shade-=.16;
+     loop.call(p,x,0,hue,shade,w+.32,Math.max(2.4,dh*1.14+.3));
+   }
+   p.restore();
+ }
+ const end=rows[n];
+ for(const k of [-1,1]){
+   const u=end.point(k*34);
+   bell(p,u[0],u[1]+8,k*.59,.7);
+ }
+ p.restore();
+}
+function render(p,make,options={}){
+ const data=Object.assign({label:'17H',r:1,patches:[]},options);
+ data.r=c(data.r);
+ const loops=makeLoops(make);
+ p.save();p.lineJoin='round';p.lineCap='round';
+ const rows=knots(data.r);
+ for(const dir of [-1,1])sleeve(p,loops,rows,dir,data);
+ body(p,loops,data);
+ p.restore();
+ return {cuff:rows.at(-1).xy,rows:rows.length};
+}
+return {render,W,H,decor,color,star,garland,knots};
+});</script>
+<script id="data" type="application/json">{"mode":"demo","policy":{"days":[4,6,4,4,0],"pins":[],"skip":[],"edits":{},"reserve":0},"alarm":false,"fitted":false}</script>
+<script>/* Offline viewer. Never connects to GitHub. All actions are local. */
+(function(){
+'use strict';
+const h=window.Overknit, k=window.Knit,$=id=>document.getElementById(id);
+const input=JSON.parse($('data').textContent),demo=input.mode==='demo';
+let it=location.hash==='#it',alarm=!!input.alarm,tidy=!!input.fitted,filter='all',focus=0,latest='',msgTimer=null;
+const l=(en,ita)=>it?ita:en;
+let localList=null,shifted=null;
+const getBoard=()=>demo?(localList||h.demo(alarm,it)):(shifted||input.board);
+let board=getBoard(),p=h.policy(board,input.policy||{}),plan=h.fit(board,p);
+const str=x=>h.clean(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;');
+const dayFmt=(s,o)=>new Date(s+'T12:00:00Z').toLocaleDateString(l('en-GB','it-IT'),{...o,timeZone:'UTC'}).replace(/\./g,'');
+const short=s=>dayFmt(s,{day:'numeric',month:'short'});
+const wd=s=>dayFmt(s,{weekday:'short'});
+const hrs=n=>String(n/2).replace('.',it?',':'.')+' h';
+const color=id=>k.color[k.decor[id%8]];
+const sum=a=>a.reduce((r,x)=>r+x,0);
+function message(text){
+  clearTimeout(msgTimer);$('live').textContent=text;
+  msgTimer=setTimeout(()=>$('live').textContent='',3700);
+}
+function download(file,data,type){
+  const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');
+  a.href=u;a.download=file;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(u),4000);
+}
+function goTo(el){el.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'})}
+function move(id){focus=id;filter='all';rows();const e=$('task'+id);if(e){e.tabIndex=-1;e.focus({preventScroll:true});goTo(e)}}
+const make=(w,h)=>{const a=document.createElement('canvas');a.width=w;a.height=h;return a};
+const canvas=$('sweater'),pen=canvas.getContext('2d',{alpha:true});
+let lastKey='',lastOptions=null,frame=0,lastPaint;
+function paint(opts){
+  pen.setTransform(2,0,0,2,0,0);pen.clearRect(0,0,k.W,k.H);
+  k.render(pen,make,opts);lastPaint=opts;
+}
+function finishAnimation(){
+  if(frame){cancelAnimationFrame(frame);frame=0;paint(lastOptions)}
+}
+function jumper(){
+  const n=tidy?plan.used:plan.need;
+  const r=tidy?0:Math.min(1,plan.worst/16);
+  const patches=[];
+  for(const x of (tidy?plan.chosen:plan.all.filter(t=>!t.skip)))for(let i=0;i<Math.min(80,x.cost);i++)patches.push(x.id);
+  const label=n>1998?'999+':n/2+'H';
+  canvas.setAttribute('aria-label',l('A knitted cat sweater showing '+hrs(n)+'. '+(r?'The sleeves reach past the hem.':'The cuffs are short.'),'Un maglione con gatto e '+hrs(n)+' ricamate. '+(r?'Le maniche sono troppo lunghe.':'I polsini sono corti.')));
+  const key=JSON.stringify([label,r,patches]);
+  if(lastKey===key)return;
+  const animate=lastKey&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  lastOptions={label,r,patches};lastKey=key;
+  if(frame){cancelAnimationFrame(frame);frame=0}
+  const past=lastPaint;
+  if(animate&&past&&Math.abs(past.r-r)>.1){
+     const t0=performance.now();
+     const tick=t=>{
+       const q=Math.max(0,Math.min(1,(t-t0)/640)),f=q*q*(3-2*q);
+       if(q>=1){paint(lastOptions);frame=0;return}
+       paint({...f<.45?past:lastOptions,r:past.r*(1-f)+r*f});
+       frame=requestAnimationFrame(tick);
+     };
+     frame=requestAnimationFrame(tick);
+  }else paint(lastOptions);
+}
+function intro(){
+ const {capacity,used,need,chosen,later,settings,truncated,timeline}=plan;
+ const missing=plan.all.filter(t=>t.pin&&!chosen.some(x=>x.id===t.id)).length;
+ const free=timeline.filter(t=>!t.slots),last=timeline.at(-1),end=last.day;
+ document.documentElement.lang=l('en','it');
+ document.title=l('Overknit · A five-day planner','Overknit · Cinque giorni su misura');
+ const text={
+   brandline:localList?l('Five days, tailored to you.','Cinque giorni su misura.'):l('Five days of GitHub issues, tailored.','Cinque giorni di lavoro su misura.'),
+   info:l('How it works','Come funziona'),lang:l('IT','EN'),
+   myWeek:demo?(localList?l('Edit list','Modifica lista'):l('My list','La mia lista')):l('Set dates','Date'),
+   origin:localList?l('My own list · 5 days','La mia lista · 5 giorni'):demo?l('Sample board · 5 days','Esempio · 5 giorni'):l('Saved GitHub snapshot','Copia locale di GitHub'),
+   before:l('Before','Prima'),after:l('Fitted','Su misura'),
+   stub:l('Fitting slip ','Prova n. ')+(alarm?'02':'01'),
+   period:short(board.asOf)+(board.asOf.slice(0,4)===end.slice(0,4)?'':' '+board.asOf.slice(0,4))+' – '+short(end)+' '+end.slice(0,4),
+   viewJobs:l(localList?'Edit the tasks ↓':'Edit the issues ↓','Modifica le attività ↓'),reset:localList?l('Back to sample','Torna alla demo'):l('Reset','Ripristina'),
+   heading:l('The five-day plan','Il piano dei cinque giorni'),
+   repo:localList?l('My list · ','La mia lista · ')+board.items.length+l(board.items.length===1?' task':' tasks',' attività'):board.repository+'  ·  '+board.items.length+(board.items.length===1?l(' open issue',' richiesta aperta'):l(' open issues',' richieste aperte'))+(truncated?l(' · Partial',' · Parziale'):'')
+ };
+ for(const [id,t] of Object.entries(text))$(id).textContent=t;
+ $('info').setAttribute('aria-label',text.info);
+ $('before').setAttribute('aria-pressed',!tidy);$('after').setAttribute('aria-pressed',tidy);
+ $('lang').setAttribute('aria-label',l('Switch to Italian','Passa all’inglese'));
+ $('switch').setAttribute('aria-label',l('Sweater view','Vista del maglione'));
+ $('close').setAttribute('aria-label',l('Close','Chiudi'));
+ $('tagline').innerHTML=tidy?l('A week that <em>fits.</em>','Una settimana <em>su misura.</em>'):l('Your week is <em>showing.</em>','Si vede <em>quanto lavori.</em>');
+ $('sweater').closest('.heroArt').classList.toggle('tidy',tidy);
+ let head,detail;
+ if(!tidy){
+   head=need>capacity?hrs(need-capacity)+l(' over.',' di troppo.'):later.length?l('A date clashes.','Date in conflitto.'):l('Within budget.','C’è tempo.');
+   detail=l((localList?'Each task':'Each issue')+' adds stitches. With '+hrs(capacity)+' available I can fit '+chosen.length+' of '+(chosen.length+later.length)+(localList?(chosen.length+later.length===1?' task':' tasks'):(chosen.length+later.length===1?' issue':' whole issues')), 'Ogni attività aggiunge punti al maglione. Con '+hrs(capacity)+' disponibili posso inserirne '+chosen.length+' su '+(chosen.length+later.length));
+   if(!last.slots&&capacity)detail+=l(' and keep '+dayFmt(end,{weekday:'long'})+' off.', ' e lasciare libero '+dayFmt(end,{weekday:'long'})+'.');
+   else detail+='.';
+   if(!chosen.length&&!later.length)detail=l('Nothing left to schedule.','Nessuna attività da pianificare.');
+ }else{
+   head=missing?l('A pin won’t fit.','Una priorità resta fuori.'):!capacity?l('Time off.','In ferie.'):l(chosen.length+' in. '+later.length+' out.',chosen.length+' dentro. '+later.length+' fuori.');
+   detail=latest||l('I’ve reserved '+hrs(used)+' of your '+hrs(capacity)+'. ','Ho riservato '+hrs(used)+' su '+hrs(capacity)+'. ');
+   if(!latest)detail+=free.length?l('Time off stays protected.','I giorni liberi restano tali.'):l('Inspect the shifts below.','Controlla il piano qui sotto.');
+ }
+ if(missing)detail+=l(' Unmet pins · ',' Priorità inevase · ')+missing+'.';
+ const stats=tidy?[[l('Scheduled','Pianificate'),used],[l('Deferred','Rinviate'),need-used],[l('Spare','Libere'),capacity-used]]:[[l('Requested','Richieste'),need],[l('Available','Disponibili'),capacity],[l('To defer','Da rinviare'),need-used]];
+ $('metrics').className=tidy&&!missing||!tidy&&!later.length?'good':'';
+ $('metrics').innerHTML='<h2>'+str(head)+'</h2><p>'+str(detail)+'</p><div class="totals">'+stats.map(([a,b])=>'<div><b>'+hrs(b)+'</b><small>'+a+'</small></div>').join('')+'</div>';
+ $('caps').innerHTML='<div class="slotRow"><b>'+l('Your availability','Tempo disponibile')+'</b><span>'+l('30 min per step','Scatti da 30 min')+'</span></div><div class="capArray">'+timeline.map((a,i)=>{
+   const n=a.slots,day=wd(a.day),dayname=dayFmt(a.day,{weekday:'long'});
+   const button=(op,inc,deny)=>'<button data-day="'+i+'" data-step="'+op+'" aria-label="'+str((op<0?l('Reduce','Riduci'):l('Increase','Aumenta'))+' '+dayname+' · '+hrs(n))+'"'+(deny?' disabled':'')+'>'+inc+'</button>';
+   return '<div class="day '+(n?'':'off')+'"><div class="mono">'+day+'</div><strong>'+(n?hrs(n):l('Off','Ferie'))+'</strong><div class="pm">'+button(-1,'−',!n)+button(1,'+',n===16)+'</div></div>'
+ }).join('')+'</div>';
+ $('go').textContent=tidy?l('See my plan','Vedi il mio piano'):l('Make it fit','Fallo su misura');
+ $('go').classList.toggle('plan',tidy);
+ $('rush').hidden=!demo;
+ $('rush').textContent=localList?l('Edit tasks or days off','Modifica attività e giorni liberi'):alarm?l('−  Undo the rush job','−  Rimuovi l’urgenza'):l('+  An urgent issue just landed','+  È arrivata un’urgenza');
+ jumper();
+}
+function agenda(){
+ $('downloads').innerHTML='<button class="chip filled" data-download="ics"'+(plan.used?'':' disabled')+'>'+l('Save calendar','Salva calendario')+' ↓</button><button class="chip" data-download="notes">'+l('Notes','Note')+' ↓</button><button class="chip" data-download="sweater">'+l('Sweater','Maglione')+' ↓</button>';
+ const notices=[];
+ const post=(s,alert=false)=>notices.push('<p'+(alert?' class="alert"':'')+'>'+str(s)+'</p>');
+ post(l('All times are local, starting at 09:00. Pin a task to give it priority. Change an estimate or allow extra time to see the trade-offs.','Orari locali dalle 09:00. Dai priorità a un’attività per favorirla nella scelta. Modifica una stima o aggiungi un margine per vedere cosa cambia.'));
+ if(!demo&&board.fetched)post(l('GitHub read on '+board.fetched+' UTC. Use Set dates to move the plan.','Lettura di GitHub del '+board.fetched+' UTC. Usa Date per spostare il piano.'));
+ if(plan.truncated)post(l('Partial snapshot. Other open issues may exist outside the sample.','Copia parziale. Potrebbero esserci altre richieste aperte.'),true);
+ if(plan.all.some(t=>t.late))post(l('The date for an overdue task is already past. Its recovery target is the first day of the plan.','Per le attività già scadute il recupero è previsto il primo giorno del piano.'),true);
+ if(plan.later.some(t=>t.pin))post(l('Some pins cannot fit. A pin cannot override a deadline or create working hours.','Alcune priorità restano fuori. Una priorità non può cambiare una scadenza né aggiungere ore.'),true);
+ if(plan.later.some(t=>t.critical))post(l('Critical work has been deferred. Review the deadlines and pins.','Ci sono urgenze rinviate. Controlla scadenze e priorità.'),true);
+ if(!!plan.skipped.length)post(l('Excluded by hand · ','Escluse manualmente · ')+plan.skipped.map(t=>'#'+t.id).join(', ')+'.');
+ $('warn').innerHTML=notices.join('');
+ $('agenda').innerHTML=plan.timeline.map((d,i)=>'<div class="agendaDay'+(d.slots?'':' off')+'"><div class="mono"><b>'+wd(d.day)+' '+Number(d.day.slice(-2))+'</b> · '+hrs(d.used)+' / '+hrs(d.slots)+'</div>'+
+ (d.blocks.map(b=>'<button class="block" data-jump="'+b.id+'" style="--thread:'+color(b.id)+'"><span>'+h.clock(b.start)+'–'+h.clock(b.end)+'</span>'+str(plan.all.find(t=>t.id===b.id).title)+'</button>').join('')||'<div class="empty">'+(d.slots?l('Free time','Tempo libero'):l('Day off','Giorno libero'))+'</div>')+'</div>').join('');
+ $('foot').innerHTML='<div class="resume"><button class="chip" data-act="top">'+l('Back to the fitting room','Torna alla prova')+' ↑</button></div><p>'+l('This page works offline. Edits last until you reload it. Saves are local files. Nothing is posted or added to your calendar.','Questa pagina funziona offline. Le modifiche restano fino al ricaricamento. I file si salvano in locale. Nessuna pubblicazione o modifica automatica del calendario.')+'</p><p>'+l('Overknit · Original Hack-mas project · ','Overknit · Progetto originale per Hack-mas · ')+(localList?l('Personal list entered on this device.','Lista personale inserita su questo dispositivo.'):demo?l('Fictional board and simulated changes.','Progetto e imprevisti inventati.'):l('Saved issues via a Sprites Custom API connector for GitHub.','Richieste lette con il connettore Custom API di Sprites per GitHub.'))+'</p>';
+}
+function rows(){
+ const frag={all:plan.all,chosen:plan.chosen,later:plan.later,skipped:plan.skipped};
+ const label={all:l('All','Tutte'),chosen:l('Fitted','In piano'),later:l('Later','Rinviate'),skipped:l('Skipped','Escluse')};
+ if(filter==='skipped'&&!plan.skipped.length)filter='all';
+ $('filters').innerHTML=Object.entries(frag).filter(([k,a])=>k!=='skipped'||a.length).map(([k,a])=>'<button data-filter="'+k+'" aria-pressed="'+(k===filter)+'">'+label[k]+' · '+a.length+'</button>').join('');
+ $('reserveLabel').innerHTML=l(localList?'Buffer per task ':'Buffer per issue ','Margine per attività ')+'<select id="reserve">'+[0,10,25,50].map(x=>'<option '+(p.reserve===x?'selected':'')+' value="'+x+'">'+x+'%</option>').join('')+'</select>';
+ $('rows').innerHTML=frag[filter].map(t=>{
+    const inPlan=plan.chosen.includes(t),state=t.skip?'skipped':inPlan?'chosen':'later';
+    const due=t.due?(t.late?l('Late since ','Scaduta il '):l('Due ','Entro il '))+short(t.due):l('No date','Nessuna data');
+    const why=h.costOf(plan,t.id);
+    let note=t.basis==='edit'?l('Your estimate','Stima personale'):t.basis==='guess'?l('Rough estimate','Stima indicativa'):t.basis==='label'?l('Time label','Etichetta oraria'):l('Size label','Etichetta taglia');
+    note+=' · '+hrs(t.base)+(p.reserve?' → '+hrs(t.cost):'')+'. ';
+    if(why){
+      if(!why.feasible)note+=l('Needs '+hrs(why.short)+' more by '+short(plan.timeline[why.by].day)+'.','Mancano '+hrs(why.short)+' entro il '+short(plan.timeline[why.by].day)+'.');
+      else{
+        note+=l('Fitting this instead moves ','Inserendola rinvieresti ')+why.removed.map(x=>'#'+x).join(', ')+'.';
+        if(why.added.length>1)note+=l(' Also restored ',' Tornerebbero in piano ')+why.added.filter(x=>x!==t.id).map(x=>'#'+x).join(', ')+'.';
+      }
+    }
+    const names=[l('Optional','Facoltativa'),l('Normal','Normale'),l('High','Alta'),l('Critical','Urgente')];
+    const end=Array.from({length:16},(_,i)=>i+1).concat([20,24,32,40,48,64,80,120,160]);
+    if(p.edits[t.id]&&!end.includes(p.edits[t.id])){end.push(p.edits[t.id]);end.sort((a,b)=>a-b)}
+    const choices=end.map(n=>'<option value="'+n+'"'+(p.edits[t.id]===n?' selected':'')+'>'+hrs(n)+'</option>').join('');
+    const wasPin=p.pins.includes(t.id);
+    return '<div class="entry '+(focus===t.id?'focus':'')+'" id="task'+t.id+'"><div class="job"><div class="jobName"><div class="eyebrow"><i style="--thread:'+color(t.id)+'"></i><span class="idTag">#'+t.id+'</span><span>'+label[state]+'</span><span>'+due+'</span>'+(t.critical?'<b>':'<span>')+names[t.level]+(t.critical?'</b>':'</span>')+'</div><h3>'+str(t.title)+'</h3></div><div class="rowBtns">'+
+      '<select aria-label="'+l('Estimate','Stima')+' #'+t.id+'" data-edit="'+t.id+'"><option value="0"'+(!p.edits[t.id]?' selected':'')+'>'+l('Auto','Auto')+' · '+hrs((p.edits[t.id]?h.fit(board).all.find(x=>x.id===t.id):t).base)+'</option>'+choices+'</select>'+
+      (t.skip?'':'<button data-pin="'+t.id+'" class="'+(wasPin?(inPlan?'on':'hot'):'')+'" aria-pressed="'+wasPin+'">'+(wasPin?l('Unpin','Togli priorità'):l('Pin','Dai priorità'))+'</button>')+
+      '<button data-skip="'+t.id+'" '+(t.skip?'class="on"':'')+'>'+(t.skip?l('Restore','Ripristina'):l('Skip','Escludi'))+'</button></div></div><p class="note">'+(wasPin&&!inPlan?'<strong>'+l('Unmet pin. ','Priorità inevasa. ')+'</strong>':'')+str(note)+'</p></div>';
+ }).join('')||'<p class="empty">'+l(localList?'No tasks here.':'No issues here.','Nessuna attività.')+'</p>';
+}
+function redraw(){
+ intro();agenda();rows();
+}
+function update(slide=false,query=null){
+ const old=plan;
+ board=getBoard();p=h.policy(board,p);plan=h.fit(board,p);
+ latest='';
+ if(slide){
+   tidy=true;
+   const ch=h.change(old,plan);
+   let z=[];
+   if(ch.in.length)z.push(l('Added ','Entrano ')+ch.in.map(i=>'#'+i).join(', '));
+   if(ch.out.length)z.push(l('Moved out ','Escono ')+ch.out.map(i=>'#'+i).join(', '));
+   if(!z.length)z.push(l(localList?'The same tasks still fit':'The same issues still fit','Restano le stesse attività'));
+   if(!plan.timeline.at(-1).slots)z.push(l('Last day still free','Ultimo giorno libero'));
+   latest=z.join('. ')+'.';
+   message(latest);
+ }
+ redraw();
+ if(query){const el=document.querySelector(query);if(el&&!el.disabled)el.focus({preventScroll:true})}
+}
+function switchState(t){
+  tidy=t;focus=0;latest='';intro();
+  message(t?l('Fitted · ','In piano · ')+hrs(plan.used):l('Requested · ','Richieste · ')+hrs(plan.need));
+}
+function toggle(key,n){
+ const a=p[key];
+ if(a.includes(n))a.splice(a.indexOf(n),1);else a.push(n);
+}
+$('lang').onclick=()=>{it=!it;clearTimeout(msgTimer);$('live').textContent='';update();};
+$('before').onclick=()=>switchState(false);$('after').onclick=()=>switchState(true);
+$('go').onclick=()=>{if(!tidy){switchState(true);if(innerWidth<851)goTo($('stage'))}else goTo($('work'))};
+$('viewJobs').onclick=()=>{filter='all';rows();goTo($('filters'))};
+$('myWeek').onclick=()=>window.OverknitWeek.open({it,allowList:demo,custom:!!localList,board,policy:p,plan},(b,settings)=>{
+ if(demo)localList=b;else shifted=b;
+ p=settings;alarm=false;filter='all';focus=0;tidy=false;
+ update();goTo($('home'));$('go').focus({preventScroll:true});
+ message(l('Your dates are set. Check the fit.','Date aggiornate. Prova il maglione.'));
+});
+$('reset').onclick=()=>{
+ localList=null;shifted=null;
+ alarm=!!input.alarm;board=getBoard();p=h.policy(board,input.policy||{});filter='all';focus=0;tidy=!!input.fitted;update();
+ message(l('Original snapshot restored.','Copia iniziale ripristinata.'));
+};
+$('rush').onclick=()=>{
+ if(!demo)return;
+ if(localList){$('myWeek').click();return}
+ alarm=!alarm;
+ if(!alarm){p.skip=p.skip.filter(x=>x!==628);p.pins=p.pins.filter(x=>x!==628);delete p.edits[628];}
+ focus=0;filter='all';update(true);
+};
+document.addEventListener('click',e=>{
+ const button=e.target.closest('button');
+ if(!button||button.disabled)return;
+ const d=button.dataset;
+ if(d.day!=null){
+   const i=+d.day;
+   p.days[i]=Math.max(0,Math.min(16,p.days[i]+Number(d.step)));
+   update(false,'[data-day="'+i+'"][data-step="'+d.step+'"]');
+   message(wd(plan.timeline[i].day)+' · '+hrs(p.days[i])+l(' available. ',' disponibili. ')+hrs(plan.used)+l(' fitted.',' in piano.'));
+ }else if(d.pin){
+   focus=+d.pin;toggle('pins',focus);update(true,'[data-pin="'+focus+'"]');
+ }else if(d.skip){
+   focus=+d.skip;p.pins=p.pins.filter(x=>x!==focus);toggle('skip',focus);update(true,'[data-skip="'+focus+'"]');
+ }else if(d.jump)move(+d.jump);
+ else if(d.filter){filter=d.filter;focus=0;rows();document.querySelector('[data-filter="'+filter+'"]').focus({preventScroll:true})}
+ else if(d.act==='top')goTo($('home'));
+ else if(d.download){
+   if(d.download==='ics'){message(l('Review dates and replace any earlier calendar.','Verifica le date e sostituisci il calendario precedente.'));download('overknit-'+plan.asOf+'.ics',h.calendar(plan),'text/calendar;charset=utf-8');}
+   if(d.download==='notes')download('overknit-'+plan.asOf+'.txt',h.summary(plan,it),'text/plain;charset=utf-8');
+   if(d.download==='sweater'){finishAnimation();canvas.toBlob(b=>{if(b)download('overknit-'+plan.asOf+'.png',b,'image/png')},'image/png')}
+ }
+});
+document.addEventListener('change',e=>{
+ if(e.target.id==='reserve'){p.reserve=+e.target.value;update(true,'#reserve')}
+ if(e.target.dataset.edit){
+    focus=+e.target.dataset.edit;
+    if(+e.target.value===0)delete p.edits[focus];else p.edits[focus]=+e.target.value;
+    update(true,'[data-edit="'+focus+'"]');
+ }
+});
+$('close').onclick=()=>$('explain').close();
+$('info').onclick=()=>{
+ const parts=it?[
+ ['Un maglione per la settimana','Il numero sul davanti indica il tempo richiesto oppure quello in piano. Le maniche si allungano in base al maggior eccesso di lavoro entro una scadenza, con un limite visivo di otto ore. Le strisce esterne indicano la composizione del lavoro.'],
+ ['Cosa fa Overknit',localList?'Questa è la lista inserita in questa pagina. Puoi cambiare attività e date con Modifica lista. Tornando alla demo elimini la lista.':demo?'La dimostrazione usa otto attività inventate e una nona su richiesta. Il programma completo può leggere le attività aperte di un repository pubblico tramite il connettore Custom API di Sprites per GitHub.':'Stai leggendo una copia salvata da uno Sprite tramite Custom API per GitHub. I dati restano fermi al momento della lettura.'],
+ ['Come sceglie','Presume che tu possa iniziare ogni attività dal primo giorno e interromperla ogni mezz’ora. Il programma cerca, in ordine, il maggior numero di priorità personali, di urgenze e poi il punteggio totale più alto. A parità sceglie il minor tempo. Ricalcola il piano anche forzando ciascuna attività rinviata, per mostrarti cosa ne uscirebbe.'],
+ ['Da dove vengono i tempi','Usa prima le tue stime, poi le etichette con ore o taglie. Senza indicazioni assegna 1 ora alla documentazione, 3 a una novità e 2 alle altre attività. Arrotonda per eccesso alla mezz’ora. La scadenza è il giorno UTC della milestone. Per le richieste già scadute tenta il recupero il primo giorno del piano.'],
+ ['Il punteggio','La priorità vale 2, 8, 15 o 20 punti. Una scadenza nei cinque giorni aggiunge da 6 a 14 punti. Anzianità e commenti valgono al massimo altri cinque. Le stime sono indicative. Il piano non conosce dipendenze, riunioni o altri calendari.'],
+ ['I tuoi dati','Nessuna modifica a GitHub e nessun servizio esterno nella pagina. Il calendario è un file locale con blocchi provvisori dalle 09:00. Controlla eventuali conflitti e rimuovi il piano precedente prima di importarlo.']
+ ]:[
+ ['A sweater for your week','The number on the front shows requested or fitted hours. Sleeves grow with the largest shortfall by a deadline, up to eight hours of visible stretch. Coloured bands along the seams follow the work mix.'],
+ ['What the agent does',localList?'You are using a list entered in this tab. Choose Edit list to change dates and tasks. Back to sample clears your list.':demo?'This demo uses eight fictional issues and one optional emergency. The full agent can read public issues through a Sprites Custom API connector for GitHub.':'This is a fixed snapshot from a Sprite using Custom API for GitHub. It cannot change the remote board.'],
+ ['How it decides','Each task can start on the first day and pause at half-hour boundaries. The solver protects the most personal pins first, then the most critical issues, then the highest total score. Shorter plans break ties. It tries forcing in each deferred issue to explain what would move out.'],
+ ['Where the hours come from','Your edits override time labels, then size labels. Without either we allow one hour for docs, three for a feature and two for everything else. We round up to half-hours. Deadlines use UTC milestone dates. An overdue issue gets a recovery target on day one.'],
+ ['Scoring','Priorities are worth 2, 8, 15 or 20 points. A deadline in this window adds 6 to 14. Age and discussion add up to five. Estimates are provisional. The model cannot see meetings, dependencies or other calendars.'],
+ ['Your data','No remote calls or writes in this page. Calendar files contain tentative local blocks starting at 09:00. Check for conflicts and remove the previous plan before importing a new one.']
+ ];
+ $('manual').innerHTML=parts.map(([q,b],i)=>(i?'<h3>':'<h2>')+str(q)+(i?'</h3>':'</h2>')+'<p>'+str(b)+'</p>').join('');
+ $('explain').showModal();
+};
+redraw();
+})();</script>
+</body></html>

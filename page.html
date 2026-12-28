@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; img-src data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Overknit · A five-day planner</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<div class="showroom" id="home">
+<div class="motes" aria-hidden="true"></div>
+<header><div class="brand">
+ <svg class="wool" aria-hidden="true" viewBox="0 0 64 58" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round">
+ <circle cx="23" cy="31" r="20.5"/><path d="M3 32q11-14 32-16M3 39q19-19 38-18M8 44q17-17 35-18M13 18q3-4 9-5M9 29Q20 36 24 51M15 25q13 6 16 24M22 22q15 8 15 23M27 27q1 12 13 16M28 34q6 5 15 6M34 28Q46 41 55 42q12 2 4 9q-5 4-9 0q-4-5 1-13M27 11l2-7m8 12 9-12"/>
+ <circle cx="29" cy="3" r="1.6"/><circle cx="46" cy="3" r="1.6"/></svg>
+ <b>Overknit</b><span id="brandline"></span></div>
+ <div class="tools"><button id="myWeek" aria-haspopup="dialog"></button><button id="info" class="link"></button><button id="lang" class="round"></button></div></header>
+<main id="stage">
+ <div class="heroArt">
+   <div class="caption"><div id="origin" class="mono"></div>
+     <h1 id="tagline"></h1></div>
+   <div class="knitWrap"><canvas width="1520" height="1212" id="sweater" role="img"></canvas>
+      <svg class="flake flakeA" viewBox="0 0 50 50" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <path d="M25 1V49M1 25H49M7 7L43 43M43 7L7 43M18 5L25 12L32 5M18 45L25 38L32 45M5 18L12 25L5 32M45 18L38 25L45 32"/>
+      </svg><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i><i class="spark s4"></i><i class="spark s5"></i>
+   </div>
+   <div class="switch" role="group" id="switch"><button id="before" aria-pressed="true"></button><button id="after" aria-pressed="false"></button></div>
+ </div>
+ <div class="counter">
+  <article class="ticket">
+   <div class="tape"></div>
+   <div class="stamp"><span id="stub" class="mono"></span><span class="mono" id="period"></span></div>
+   <div id="metrics"></div>
+   <div id="caps"></div>
+   <div class="buttons"><button class="action" id="go"></button><button class="under" id="rush"></button></div>
+   <div class="receiptBottom"><button id="viewJobs" class="dotted"></button><button id="reset" class="dotted"></button></div>
+  </article>
+ </div>
+</main>
+</div>
+<section class="desk">
+ <div class="work" id="work">
+   <div class="kicker mono" id="repo"></div>
+   <div class="titleRow"><h2 id="heading"></h2><div id="downloads"></div></div>
+   <div id="warn"></div>
+   <div id="agenda"></div>
+   <div class="tabsRow"><div class="filters" id="filters"></div><label class="reserve" id="reserveLabel"></label></div>
+   <div id="rows"></div>
+   <div id="foot"></div>
+ </div>
+</section>
+<div class="redraw" id="live" role="status" aria-live="polite"></div>
+<dialog id="explain"><div class="inner"><button id="close" class="round" aria-label="Close">×</button><div id="manual"></div></div></dialog>
+<dialog id="week" aria-labelledby="weekHeading"></dialog>
+<script>@@PLAN@@</script>
+<script>@@WEEK@@</script>
+<script>@@KNIT@@</script>
+<script id="data" type="application/json">@@JSON@@</script>
+<script>@@APP@@</script>
+</body></html>
